@@ -167,3 +167,65 @@ test('em celular pequeno, o pedido inteiro continua ao alcance', async ({ page, 
   await page.setViewportSize({ width: 915, height: 600 });
   await expect(page.locator('#ler-tudo')).toBeHidden();
 });
+
+const TELAS = {
+  computador: [{ width: 1280, height: 800 }, { width: 1366, height: 640 }],
+  celular: [{ width: 393, height: 739 }, { width: 360, height: 640 }, { width: 750, height: 342 }, { width: 667, height: 320 }],
+};
+
+test('guia e avisos nunca ficam sobre a bancada', async ({ page, hasTouch }, info) => {
+  const j = new Jogador(page, hasTouch);
+  const caixa = async (seletor: string) => (await page.locator(seletor).boundingBox())!;
+  for (const [n, tela] of TELAS[hasTouch ? 'celular' : 'computador'].entries()) {
+    await page.setViewportSize(tela);
+    await j.abrir('/?fase=casa-1');
+    await j.comecar();
+    const nome = `${tela.width}x${tela.height}`;
+    const conferir = async (momento: string) => {
+      const palco = await caixa('#palco');
+      const guia = await caixa('#guia');
+      const separados = guia.y + guia.height <= palco.y + 1 || guia.y >= palco.y + palco.height - 1;
+      expect(separados, `${nome}, ${momento}: guia sobre a bancada`).toBe(true);
+      const cortado = await page.locator('#guia').evaluate((g) => [...g.children].some((p) => p.scrollHeight > g.clientHeight) || g.getBoundingClientRect().bottom > innerHeight);
+      expect(cortado, `${nome}, ${momento}: guia cortado`).toBe(false);
+      return palco.height;
+    };
+    const altura = await conferir('começo');
+    await j.fazer('desligar');
+    await expect(page.locator('#recado')).toHaveClass(/visivel/);
+    await page.waitForTimeout(250);
+    const [recado, barra] = [await caixa('#recado'), await caixa('#barra')];
+    expect(recado.y + recado.height, `${nome}: aviso fora da barra`).toBeLessThanOrEqual(barra.y + barra.height + 1);
+    await j.jogar(['bloquear', 'testar', 'colocar interruptor 10 12 INT1', 'colocar lampada 17 6 L1']);
+    // A bancada não pode mudar de tamanho a cada passo do guia.
+    expect(await conferir('montagem')).toBe(altura);
+
+    // O cartão da peça escolhida não esconde a própria peça, nem embaixo da bancada.
+    await j.tocarEm(await j.onde('INT1'));
+    const [cartao, peca] = [await caixa('#cartao'), await j.onde('INT1')];
+    const dentro = peca.x > cartao.x && peca.x < cartao.x + cartao.width && peca.y > cartao.y && peca.y < cartao.y + cartao.height;
+    expect(dentro, `${nome}: cartão sobre a peça`).toBe(false);
+    await page.screenshot({ path: info.outputPath(`${n}-${nome}.png`) });
+  }
+  expect(j.erros).toEqual([]);
+});
+
+test('peças colocadas com um toque ficam separadas e o fio de retorno tem nome', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch, 'no computador as peças são arrastadas');
+  const j = new Jogador(page, hasTouch);
+  await page.setViewportSize({ width: 393, height: 705 });
+  await j.abrir('/?fase=casa-1');
+  await j.comecar();
+  await j.jogar(['desligar', 'bloquear', 'testar']);
+  await page.locator('[data-item="0"]').tap();
+  await page.locator('[data-item="1"]').tap();
+  const [chave, lampada] = await page.evaluate(() => window.apagao.sessao()!.pecas.slice(-2).map((p) => p.id));
+  const [saida, entrada] = [await j.onde(`${chave}.b`), await j.onde(`${lampada}.a`)];
+  expect(Math.hypot(saida.x - entrada.x, saida.y - entrada.y)).toBeGreaterThan(44);
+  await j.tocarEm(saida);
+  await j.tocarEm(entrada);
+  const fio = await page.evaluate(() => window.apagao.sessao()!.circuito.fios.at(-1)!.id);
+  await j.tocarEm(await j.onde(fio));
+  await expect(page.locator('#cartao')).toContainText('Fio de retorno');
+  expect(j.erros).toEqual([]);
+});

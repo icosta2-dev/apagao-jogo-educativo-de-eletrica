@@ -318,6 +318,19 @@ export class Sessao {
     return this.referencias[1] && chegaEm(this.referencias[1]) ? 'terra' : 'fase';
   }
 
+  /** Retorno: o fio que sai do interruptor e alimenta a carga. Não revela fio partido. */
+  ehRetorno(id: string): boolean {
+    if (!this.ehRede || this.corDoFio(id) !== 'fase') return false;
+    const { de } = this.fio(id)!;
+    const toca = (c: Componente) => bornesDe(c).some((b) => this.mesmoPonto(de, b, true));
+    const ligados = this.circuito.componentes.filter(toca);
+    return (
+      ligados.some((c) => c.tipo === 'interruptor') &&
+      ligados.some((c) => c.tipo === 'lampada' || c.tipo === 'resistencia') &&
+      !ligados.some((c) => ehProtecao(c.tipo))
+    );
+  }
+
   private mesmoPonto(a: string, b: string, ignorarDefeito = false): boolean {
     const vistos = new Set([a]);
     const fila = [a];

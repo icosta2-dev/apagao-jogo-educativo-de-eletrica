@@ -44,7 +44,7 @@
     },
     { "texto": "Agora arraste uma lâmpada.", "ate": "colocou:lampada", "destaque": "gaveta" },
     {
-      "texto": "Feche o caminho: saída do disjuntor, interruptor, lâmpada e volta para o neutro. Arraste de um borne a outro, ou toque em um e depois no outro.",
+      "texto": "Faça 3 fios: disjuntor ao interruptor (fase), interruptor à lâmpada (retorno) e lâmpada ao neutro (N). Toque em um borne e depois no outro, ou arraste.",
       "ate": "caminho"
     },
     {

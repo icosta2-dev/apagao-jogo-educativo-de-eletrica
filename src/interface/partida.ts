@@ -143,6 +143,10 @@ export class Partida implements Controle {
     this.els.pedido.textContent = fase.pedido;
     this.conferirPedido();
     this.els.estrelas.hidden = this.contexto.chamado;
+    // Todos os passos ficam empilhados: o guia tem sempre a altura do maior e a bancada não muda de tamanho.
+    const passos = fase.guia ?? [];
+    this.els.guia.hidden = !passos.length;
+    trocarFilhos(this.els.guia, ...passos.map((p, i) => h('p', {}, h('b', {}, `${i + 1}/${passos.length}`), ` ${p.texto}`)));
     this.usarMultimetro('montar');
     this.atualizar();
   }
@@ -240,9 +244,9 @@ export class Partida implements Controle {
     // Um toque simples também serve, para teclado ou para quem não quer arrastar.
     el.addEventListener('click', () => {
       if (arrastou) return;
-      const r = document.querySelector('#palco')!.getBoundingClientRect();
-      const p = this.bancada.quadradoEm(r.left + r.width * 0.55, r.top + r.height * 0.42, tipo);
+      const p = this.bancada.lugarParaToque(tipo);
       if (p) this.colocar(indice, p);
+      else recado('Não há espaço livre na bancada.', 'alerta');
     });
   }
 
@@ -254,18 +258,14 @@ export class Partida implements Controle {
   // ---------- guia da primeira fase ----------
 
   private atualizarGuia() {
-    const passos = this.sessao.fase.guia;
+    const { guia } = this.sessao.fase;
     document.querySelectorAll('.apontado').forEach((e) => e.classList.remove('apontado'));
-    if (!passos || this.encerrada) {
-      this.els.guia.hidden = true;
-      return;
-    }
-    const atual = this.sessao.passoDoGuia();
-    const passo = passos[atual];
-    this.els.guia.hidden = !passo;
-    if (!passo) return;
-    trocarFilhos(this.els.guia, h('b', {}, `${atual + 1}/${passos.length}`), ` ${passo.texto}`);
-    if (passo.destaque) document.querySelector(`#${passo.destaque}`)?.classList.add('apontado');
+    if (!guia || this.encerrada) return;
+    // No fim, o último passo continua à vista até a tela de resultado.
+    const atual = Math.min(this.sessao.passoDoGuia(), guia.length - 1);
+    [...this.els.guia.children].forEach((p, i) => p.classList.toggle('atual', i === atual));
+    const { destaque } = guia[atual]!;
+    if (destaque) document.querySelector(`#${destaque}`)?.classList.add('apontado');
   }
 
   // ---------- cartão da peça escolhida ----------
@@ -301,6 +301,7 @@ export class Partida implements Controle {
       }
     } else {
       nome = { fase: s.ehRede ? 'Fio de fase' : 'Fio do positivo', neutro: s.ehRede ? 'Fio de neutro' : 'Fio do negativo', terra: 'Fio de terra' }[s.corDoFio(fio!.id)];
+      if (s.ehRetorno(fio!.id)) nome = 'Fio de retorno';
       if (s.fioEhFixo(fio!.id)) detalhe = 'faz parte da instalação';
       else if (s.podeTrocar && !fio!.id.startsWith('J')) acoes.push(acao('Trocar por um novo', () => s.trocar(fio!.id), 'Fio trocado.'));
       else acoes.push(acao('Tirar', () => s.removerFio(fio!.id), 'Fio retirado.'));
@@ -312,6 +313,10 @@ export class Partida implements Controle {
       temAprox && h('button', { type: 'button', class: 'aprox', 'aria-label': 'O que é simplificado nesta peça', onclick: () => void this.mostrarSimplificacoes(peca.tipo) }, '≈'),
       ...acoes,
     );
+    // Se embaixo o cartão esconderia o que foi escolhido, ele vai para cima.
+    cartao.classList.remove('em-cima');
+    const y = this.bancada.ondeEsta(alvo.id)?.y ?? 0;
+    cartao.classList.toggle('em-cima', y + 34 > cartao.getBoundingClientRect().top);
   }
 
   // ---------- ações do jogador ----------

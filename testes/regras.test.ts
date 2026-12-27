@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Fase } from '../src/regras/fase.ts';
+import { FORMAS, lugarFolgado } from '../src/regras/geometria.ts';
 import { executarRoteiro } from '../src/regras/roteiro.ts';
 import { Sessao } from '../src/regras/sessao.ts';
 
@@ -330,6 +331,38 @@ describe('chamado já preparado', () => {
     expect(s.servico()).toEqual({ desligado: true, bloqueado: true, testado: true });
     const r = executarRoteiro(s, [...PECAS, ...LIGACAO, ...TESTE]);
     expect(r.estrelas).toEqual([true, true, true]);
+  });
+});
+
+describe('peça colocada com um toque', () => {
+  it.each(['1-luz-da-sala', '2-agua-quente', '3-luz-de-emergencia', '4-tres-comodos'])('%s: os bornes ficam longe uns dos outros', (arquivo) => {
+    const s = new Sessao(JSON.parse(readFileSync(new URL(`../fases/casa/${arquivo}.json`, import.meta.url), 'utf8')) as Fase);
+    s.fase.gaveta.slice(0, 3).forEach((item, i) => {
+      for (let n = 0; n < Math.min(item.quantidade, 3); n++) {
+        const p = lugarFolgado(item.tipo, s.pecas)!;
+        expect(s.colocar(i, p.x, p.y).ok).toBe(true);
+      }
+    });
+    const bornes = s.pecas
+      .filter((p) => !p.fixo && p.tipo !== 'rede')
+      .flatMap((p) => Object.values(FORMAS[p.tipo].bornes).map((b) => ({ peca: p.id, x: p.x + b.x, y: p.y + b.y })));
+    for (const a of bornes) for (const b of bornes) if (a.peca < b.peca) expect(Math.hypot(a.x - b.x, a.y - b.y), `${a.peca} e ${b.peca}`).toBeGreaterThan(2.4);
+  });
+});
+
+describe('fio de retorno', () => {
+  const fase = JSON.parse(readFileSync(new URL('../fases/casa/1-luz-da-sala.json', import.meta.url), 'utf8')) as Fase;
+
+  it('é o fio entre o interruptor e a lâmpada, em qualquer ordem de montagem', () => {
+    const s = new Sessao(fase);
+    executarRoteiro(s, ['desligar', 'bloquear', 'testar', 'colocar interruptor 10 4 INT1', 'colocar lampada 17 6 L1']);
+    const retorno = (a: string, b: string) => s.ehRetorno(s.fioEntre(a, b)!.id);
+    executarRoteiro(s, ['fio INT1.b L1.a']);
+    expect(retorno('INT1.b', 'L1.a')).toBe(true);
+    executarRoteiro(s, ['fio DJ1.saida INT1.a', 'fio L1.b QUADRO.N']);
+    expect(retorno('INT1.b', 'L1.a')).toBe(true);
+    expect(retorno('DJ1.saida', 'INT1.a')).toBe(false);
+    expect(retorno('L1.b', 'QUADRO.N')).toBe(false);
   });
 });
 

@@ -5,7 +5,8 @@
   "abreCom": "casa-1",
   "resumo": [
     "A corrente só circula por um caminho completo: sai da fonte, passa pela carga e volta.",
-    "O interruptor abre e fecha o caminho. Ele fica na fase, para a lâmpada não continuar energizada quando está apagada."
+    "O interruptor abre e fecha o caminho. Ele fica na fase, para a lâmpada não continuar energizada quando está apagada.",
+    "Os três fios: fase, do disjuntor ao interruptor; retorno, do interruptor à lâmpada; neutro, da lâmpada ao quadro."
   ],
   "formulas": ["caminho aberto: I = 0"],
   "legenda": "I: corrente, em ampères (A).",

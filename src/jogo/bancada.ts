@@ -3,7 +3,7 @@ import { bornesDe } from '../simulador/circuito.ts';
 import { modulo } from '../simulador/complexo.ts';
 import type { TipoComponente } from '../simulador/circuito.ts';
 import { ALTURA, LARGURA, ehProtecao, type Peca } from '../regras/fase.ts';
-import { FORMAS, posicaoLivre } from '../regras/geometria.ts';
+import { FORMAS, lugarFolgado, posicaoLivre } from '../regras/geometria.ts';
 import type { Sessao } from '../regras/sessao.ts';
 import { ALTURA_DA_ETIQUETA, BORNE, CADEADO, HALO, PONTAS, U, desenharBrilho, desenharEtiqueta, desenharMesa, desenharPeca } from './desenhos.ts';
 import { aoLongo, curva, distanciaAoFio, tracarFios, vagasDoBorne, type Ponto, type Tracado } from './fios.ts';
@@ -222,8 +222,11 @@ export class Bancada extends Phaser.Scene {
     const margem = 0.35 * U;
     const cabe = Math.min(width / (LARGURA * U + margem * 2), height / (ALTURA * U + margem * 2));
     cam.setZoom(cabe * this.aproximacao);
-    if (this.aproximacao === 1) cam.centerOn((LARGURA / 2) * U, (ALTURA / 2) * U);
-    else this.limitar();
+    if (this.aproximacao === 1) {
+      // A sobra vai primeiro para baixo, onde aparece o cartão da peça escolhida.
+      const sobra = height / cam.zoom - (ALTURA * U + margem * 2);
+      cam.centerOn((LARGURA / 2) * U, (ALTURA / 2) * U + Math.min(sobra, this.emUnidades(60)) / 2);
+    } else this.limitar();
   }
 
   private limitar() {
@@ -282,6 +285,14 @@ export class Bancada extends Phaser.Scene {
     if (x < 0 || y < 0 || x > LARGURA || y > ALTURA) return null;
     const outras = this.sessao!.pecas.filter((q) => q.id !== menos);
     return posicaoLivre({ x, y, tipo }, outras);
+  }
+
+  /** Onde pôr a peça escolhida com um toque simples na gaveta. */
+  lugarParaToque(tipo: TipoComponente): Ponto | null {
+    if (this.aproximacao === 1) return lugarFolgado(tipo, this.sessao!.pecas);
+    // Com a tela aproximada, a peça precisa cair na parte que está à vista.
+    const r = this.game.canvas.getBoundingClientRect();
+    return this.quadradoEm(r.left + r.width * 0.55, r.top + r.height * 0.42, tipo);
   }
 
   quadradoNaTela(x: number, y: number): Ponto {

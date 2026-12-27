@@ -96,3 +96,16 @@ export function posicaoLivre(alvo: Retangulo, outras: Retangulo[]): { x: number;
   }
   return melhor;
 }
+
+const LUGARES = [[10, 5], [17, 5], [10, 10.5], [17, 10.5], [21.8, 5], [21.8, 10.5]] as const;
+/** Distância mínima entre bornes de peças diferentes, para o dedo não errar de borne. */
+const ENTRE_BORNES = 2.5;
+
+/** Lugar com folga em volta, para os bornes de duas peças não ficarem colados no toque. */
+export function lugarFolgado(tipo: TipoComponente, outras: Retangulo[]): { x: number; y: number } | null {
+  const bornes = (r: Retangulo) => Object.values(FORMAS[r.tipo].bornes).map((b) => ({ x: r.x + b.x, y: r.y + b.y }));
+  const longe = (a: Retangulo, o: Retangulo) =>
+    bornes(a).every((p) => bornes(o).every((q) => Math.hypot(p.x - q.x, p.y - q.y) >= ENTRE_BORNES));
+  const folgado = LUGARES.map(([x, y]) => ({ x, y, tipo })).find((r) => outras.every((o) => !sobrepoe(r, o) && longe(r, o)));
+  return posicaoLivre(folgado ?? { x: 13.5, y: 7, tipo }, outras);
+}
