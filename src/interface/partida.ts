@@ -55,7 +55,6 @@ export class Partida implements Controle {
   private fioMedido: string | null = null;
   private acumulado = 0;
   private ultimaLeitura = 0;
-  private passoDoGuia = 0;
   private dicasVistas = 0;
   private filaDeExplicacoes: Ocorrencia[] = [];
   private explicando = false;
@@ -97,7 +96,6 @@ export class Partida implements Controle {
   /** Volta ao começo, com outra variação sorteada. */
   recomecar() {
     this.sessao = new Sessao(this.original);
-    this.passoDoGuia = 0;
     this.filaDeExplicacoes = [];
     this.montarTela();
     recado('A fase recomeçou.');
@@ -125,6 +123,10 @@ export class Partida implements Controle {
     ao(this.botao.energizar, () => this.energizar());
     ao(this.els.dica, () => void this.mostrarDica());
     ao(document.querySelector('#simplificado')!, () => void this.mostrarSimplificacoes());
+    ao(document.querySelector('#ler-tudo')!, () => void dialogo('', 'O pedido', [h('p', {}, this.sessao.fase.pedido)]));
+    const vigia = new ResizeObserver(() => this.conferirPedido());
+    vigia.observe(document.querySelector('#ordem')!);
+    this.desligarOuvintes.signal.addEventListener('abort', () => vigia.disconnect());
     ao(document.querySelector('#menos')!, () => this.bancada.aproximar(this.bancada.zoom / 1.35));
     ao(document.querySelector('#mais')!, () => this.bancada.aproximar(this.bancada.zoom * 1.35));
     for (const b of this.els.modos.querySelectorAll<HTMLButtonElement>('button')) {
@@ -139,9 +141,17 @@ export class Partida implements Controle {
     trocarFilhos(this.els.titulo, h('b', {}, this.contexto.etiqueta), ` ${fase.titulo}`);
     this.els.dica.hidden = !fase.dicas?.length;
     this.els.pedido.textContent = fase.pedido;
+    this.conferirPedido();
     this.els.estrelas.hidden = this.contexto.chamado;
     this.usarMultimetro('montar');
     this.atualizar();
+  }
+
+  /** Em tela pequena o pedido pode não caber inteiro no cartão. */
+  private conferirPedido() {
+    const { pedido } = this.els;
+    const cabe = pedido.offsetTop + pedido.offsetHeight <= pedido.parentElement!.clientHeight + 1;
+    document.querySelector<HTMLElement>('#ler-tudo')!.hidden = cabe;
   }
 
   private async apresentar() {
@@ -250,11 +260,11 @@ export class Partida implements Controle {
       this.els.guia.hidden = true;
       return;
     }
-    while (passos[this.passoDoGuia] && this.sessao.cumpriu(passos[this.passoDoGuia]!.ate)) this.passoDoGuia++;
-    const passo = passos[this.passoDoGuia];
+    const atual = this.sessao.passoDoGuia();
+    const passo = passos[atual];
     this.els.guia.hidden = !passo;
     if (!passo) return;
-    trocarFilhos(this.els.guia, h('b', {}, `${this.passoDoGuia + 1}/${passos.length}`), ` ${passo.texto}`);
+    trocarFilhos(this.els.guia, h('b', {}, `${atual + 1}/${passos.length}`), ` ${passo.texto}`);
     if (passo.destaque) document.querySelector(`#${passo.destaque}`)?.classList.add('apontado');
   }
 
@@ -266,7 +276,7 @@ export class Partida implements Controle {
     const { cartao } = this.els;
     const peca = alvo?.tipo === 'peca' ? s.peca(alvo.id) : undefined;
     const fio = alvo?.tipo === 'fio' ? s.fio(alvo.id) : undefined;
-    cartao.hidden = !peca && !fio;
+    cartao.hidden = (!peca && !fio) || this.modo !== 'montar';
     if (!alvo || cartao.hidden) return;
 
     const acao = (texto: string, fazer: () => Resposta, feito?: string) =>
@@ -544,6 +554,7 @@ export class Partida implements Controle {
       );
       if (this.sessao.mudarPedido()) {
         this.els.pedido.textContent = this.sessao.fase.pedido;
+        this.conferirPedido();
         this.els.pedido.classList.remove('mudou');
         void this.els.pedido.offsetWidth;
         this.els.pedido.classList.add('mudou');

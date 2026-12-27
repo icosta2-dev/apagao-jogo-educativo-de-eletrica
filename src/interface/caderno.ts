@@ -2,8 +2,11 @@ import { paginas, simplificacoes, type Pagina } from '../dados.ts';
 import { h, trocarFilhos } from './dom.ts';
 import { SIMBOLOS, simboloSvg } from './simbolos.ts';
 
-const formula = (f: string) =>
-  h('p', { class: 'formula', html: f.replace(/[&<>]/g, '').replace(/([VIR])/g, '<i>$1</i>') });
+/** Em uma conta, as grandezas ficam em itálico, como nos livros. */
+const formula = (f: string) => {
+  const texto = f.replace(/[&<>]/g, '');
+  return h('p', { class: 'formula', html: f.includes('=') ? texto.replace(/([VIR])/g, '<i>$1</i>') : texto });
+};
 
 function folha(p: Pagina): Node[] {
   return [

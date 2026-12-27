@@ -83,12 +83,12 @@ export class Mapa extends Phaser.Scene {
     cam.setSize(width, height);
     const nitidez = width / Math.max(1, this.game.canvas.clientWidth);
     const cobrir = Math.max(width / MAPA.largura, height / MAPA.altura);
-    // Em tela pequena o mapa chega mais perto, para as casas não ficarem minúsculas.
+    // Em tela pequena o mapa chega mais perto, sem esconder nenhuma casa atrás dos painéis.
+    const livre = height - (this.bordas.cima + this.bordas.baixo) * nitidez;
     const telaPequena = Math.min(width, height) / nitidez < 560;
-    cam.setZoom(telaPequena ? Math.max(cobrir, Math.min(cobrir * 1.35, (width * 0.95) / 760)) : cobrir);
-    const alvo = noMapa(10, 21);
+    cam.setZoom(telaPequena ? Math.max(cobrir, Math.min(cobrir * 1.35, livre / 350, (width * 0.95) / 760)) : cobrir);
     const desvio = ((this.bordas.baixo - this.bordas.cima) * nitidez) / 2 / cam.zoom;
-    cam.centerOn(alvo.x + (width / cam.zoom > 1100 ? 190 : 0), alvo.y + desvio);
+    cam.centerOn(width / cam.zoom > 1100 ? 606 : 416, 452 + desvio);
     this.limitar();
   }
 

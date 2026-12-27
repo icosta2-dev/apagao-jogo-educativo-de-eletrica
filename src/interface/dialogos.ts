@@ -50,5 +50,5 @@ export function recado(texto: string, tipo: 'normal' | 'bom' | 'alerta' = 'norma
   el.textContent = texto;
   el.className = `recado visivel ${tipo}`;
   clearTimeout(relogio);
-  relogio = window.setTimeout(() => el.classList.remove('visivel'), 2200 + texto.length * 45);
+  relogio = window.setTimeout(() => el.classList.remove('visivel'), 1500 + texto.length * 50);
 }

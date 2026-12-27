@@ -44,6 +44,7 @@
         <section id="ordem" aria-label="Pedido do morador">
           <h2>O pedido</h2>
           <p id="pedido"></p>
+          <button type="button" id="ler-tudo" hidden>Ler tudo</button>
         </section>
       </aside>
 
@@ -59,6 +60,7 @@
       <div id="sobre-a-bancada" class="so-bancada">
         <p id="guia" role="status" hidden></p>
         <div id="cartao" hidden></div>
+        <p id="gire">Deitar o celular deixa a bancada maior.</p>
         <div id="lupa" role="group" aria-label="Aproximação">
           <button type="button" id="mais" aria-label="Aproximar">+</button>
           <button type="button" id="menos" aria-label="Afastar">−</button>
@@ -76,7 +78,6 @@
     </main>
 
     <p id="abrindo">Abrindo o Apagão…</p>
-    <p id="gire">Deitar o celular deixa a bancada maior.</p>
     <p id="recado" class="recado" role="status"></p>
     <div id="clarao" aria-hidden="true"></div>
     <script type="module" src="/src/principal.ts"></script>

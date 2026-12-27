@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Fase } from '../src/regras/fase.ts';
 import { executarRoteiro } from '../src/regras/roteiro.ts';
@@ -257,7 +258,7 @@ describe('valores que mudam', () => {
     const s = new Sessao(aquecedor, { variacao: 0 });
     const r = executarRoteiro(s, [...PREPARO, 'colocar resistencia:50.8 14 6 R1', ...ligar]);
     expect(codigos(r)).toEqual(['corrente-baixa']);
-    expect(r.ocorrencias[0]!.dados).toMatchObject({ corrente: '2,5', pedida: '5,0' });
+    expect(r.ocorrencias[0]!.dados).toMatchObject({ corrente: '2,5', pedida: '5' });
     expect(s.mudarPedido()).toBe(true);
     expect(s.fase.pedido).toBe('8 A');
     expect(s.pecas.some((p) => p.id === 'R1')).toBe(true);
@@ -329,5 +330,33 @@ describe('chamado já preparado', () => {
     expect(s.servico()).toEqual({ desligado: true, bloqueado: true, testado: true });
     const r = executarRoteiro(s, [...PECAS, ...LIGACAO, ...TESTE]);
     expect(r.estrelas).toEqual([true, true, true]);
+  });
+});
+
+describe('guia da primeira fase', () => {
+  const fase = JSON.parse(readFileSync(new URL('../fases/casa/1-luz-da-sala.json', import.meta.url), 'utf8')) as Fase;
+  const texto = (s: Sessao) => fase.guia![s.passoDoGuia()]?.ate;
+
+  it('anda junto com o que foi feito', () => {
+    const s = new Sessao(fase);
+    expect(texto(s)).toBe('desligado');
+    executarRoteiro(s, ['desligar']);
+    expect(texto(s)).toBe('bloqueado');
+    executarRoteiro(s, ['bloquear', 'testar']);
+    expect(texto(s)).toBe('colocou:interruptor');
+    executarRoteiro(s, [
+      'colocar interruptor 10 4 INT1', 'colocar lampada 17 6 L1',
+      'fio DJ1.saida INT1.a', 'fio INT1.b L1.a', 'fio L1.b QUADRO.N',
+    ]);
+    expect(texto(s)).toBe('desbloqueado');
+    executarRoteiro(s, ['desbloquear', 'energizar']);
+    expect(texto(s)).toBe('concluido');
+  });
+
+  it('depois de um curto, manda refazer os passos de segurança', () => {
+    const s = new Sessao(fase);
+    executarRoteiro(s, ['desligar', 'bloquear', 'testar', 'fio DJ1.saida QUADRO.N', 'desbloquear', 'energizar', 'esperar 1']);
+    expect(s.energizado).toBe(false);
+    expect(texto(s)).toBe('bloqueado');
   });
 });

@@ -89,7 +89,8 @@ describe('gabaritos', () => {
       it(`${g.fase}: erro previsto "${espera}"`, () => {
         const s = new Sessao(todas.get(g.fase)!, { variacao });
         const codigos = executarRoteiro(s, passos).ocorrencias.map((o) => o.codigo);
-        expect(codigos).toContain(espera);
+        // Fora o aviso de passo pulado, outra explicação antes desta confundiria quem está jogando.
+        expect(codigos.filter((c) => c === espera || !c.startsWith('faltou-'))[0]).toBe(espera);
         for (const o of s.ocorrencias) expect(s.explicar(o).texto).not.toMatch(/[{}]|undefined|NaN/);
       });
     }

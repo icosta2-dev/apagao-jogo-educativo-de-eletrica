@@ -5,7 +5,7 @@ import type { TipoComponente } from '../simulador/circuito.ts';
 import { ALTURA, LARGURA, ehProtecao, type Peca } from '../regras/fase.ts';
 import { FORMAS, posicaoLivre } from '../regras/geometria.ts';
 import type { Sessao } from '../regras/sessao.ts';
-import { BORNE, CADEADO, HALO, PONTAS, U, desenharBrilho, desenharMesa, desenharPeca } from './desenhos.ts';
+import { ALTURA_DA_ETIQUETA, BORNE, CADEADO, HALO, PONTAS, U, desenharBrilho, desenharEtiqueta, desenharMesa, desenharPeca } from './desenhos.ts';
 import { aoLongo, curva, distanciaAoFio, tracarFios, vagasDoBorne, type Ponto, type Tracado } from './fios.ts';
 import { garantirTextura } from './texturas.ts';
 
@@ -29,13 +29,14 @@ const CORES = {
 const PRETO = { base: 0x2b3336, escura: 0x0d1112, clara: 0x7f8c90 };
 const LUZ = 0xffd98a;
 
-const PROFUNDIDADE = { mesa: 0, peca: 10, borne: 14, fio: 20, corrente: 24, brilho: 30, anel: 36, ponta: 40, faisca: 50 };
+const PROFUNDIDADE = { mesa: 0, peca: 10, borne: 14, fio: 20, corrente: 24, brilho: 30, etiqueta: 33, anel: 36, ponta: 40, faisca: 50 };
 
 interface Vista {
   corpo: Phaser.GameObjects.Image;
   brilho?: Phaser.GameObjects.Image;
   halo?: Phaser.GameObjects.Image;
   cadeado?: Phaser.GameObjects.Image;
+  etiqueta?: Phaser.GameObjects.Image;
   bornes: Phaser.GameObjects.Image[];
 }
 
@@ -142,7 +143,7 @@ export class Bancada extends Phaser.Scene {
 
   private apagarVista(id: string) {
     const v = this.vistas.get(id)!;
-    [v.corpo, v.brilho, v.halo, v.cadeado, ...v.bornes].forEach((o) => o?.destroy());
+    [v.corpo, v.brilho, v.halo, v.cadeado, v.etiqueta, ...v.bornes].forEach((o) => o?.destroy());
     this.vistas.delete(id);
   }
 
@@ -170,6 +171,14 @@ export class Bancada extends Phaser.Scene {
         v.halo = this.figura(HALO.chave, 0, 0, HALO.largura, PROFUNDIDADE.brilho - 1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
       }
       if (ehProtecao(peca.tipo)) v.cadeado = this.figura(CADEADO.chave, 0, 0, CADEADO.largura, PROFUNDIDADE.anel).setVisible(false);
+      if (peca.rotulo) {
+        const letreiro = desenharEtiqueta(peca.rotulo);
+        const img = this.figura(BORNE.chave, 0, 0, 1, PROFUNDIDADE.etiqueta).setVisible(false);
+        v.etiqueta = img;
+        void garantirTextura(this.textures, letreiro).then(() => {
+          if (img.active) img.setTexture(letreiro.chave).setVisible(true).setScale(letreiro.largura / img.width);
+        });
+      }
       const livres = new Set(this.sessao!.bornesLivres());
       for (const borne of bornesDe(this.sessao!.componente(peca.id)!)) {
         if (!livres.has(borne)) continue;
@@ -195,6 +204,7 @@ export class Bancada extends Phaser.Scene {
     [v.corpo, v.brilho].forEach((o) => o?.setPosition(x, y));
     v.halo?.setPosition(x, y - (tipo === 'lampada' ? 0.7 * U : 0));
     v.cadeado?.setPosition(x + (tipo === 'disjuntor' ? 0.45 : 1.1) * U, y + 0.35 * U);
+    v.etiqueta?.setPosition(x, y + (ALTURA_DA_ETIQUETA[tipo] ?? 0));
     for (const b of v.bornes) {
       const { x: bx, y: by } = FORMAS[tipo].bornes[b.name.split('.')[1]!]!;
       b.setPosition(x + bx * U, y + by * U);

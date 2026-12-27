@@ -65,6 +65,8 @@ const PREFIXOS: Record<string, string> = {
 };
 
 const volts = (v: number) => numero(v, Math.abs(v) >= 100 ? 0 : 1);
+/** Valor de placa ou de pedido: 6 V, 7,5 V. Medida mantém a casa decimal: 11,9 V. */
+const dePlaca = (v: number) => numero(v, Math.abs(v - Math.round(v)) < 0.01 ? 0 : 1);
 const ok = (resto: Partial<Resposta> = {}): Resposta => ({ ok: true, ...resto });
 const nao = (aviso: string): Resposta => ({ ok: false, aviso });
 
@@ -264,6 +266,18 @@ export class Sessao {
       bloqueado: desligado && estados.every((e) => e.cadeado === true),
       testado: desligado && this.referencias.every((r) => this.medidas.has(r)),
     };
+  }
+
+  /**
+   * Passo do guia que vale agora. Se o caminho ainda não está pronto e o circuito voltou a ter
+   * energia, o guia recomeça do desligar, porque os três passos precisam ser refeitos.
+   */
+  passoDoGuia(): number {
+    const { guia = [] } = this.fase;
+    const montagem = guia.findIndex((p) => p.ate === 'caminho');
+    const inicio = montagem >= 0 && this.cumpriu('caminho') ? montagem + 1 : 0;
+    const i = guia.findIndex((p, n) => n >= inicio && !this.cumpriu(p.ate));
+    return i < 0 ? guia.length : i;
   }
 
   /** Condições usadas pelo guia da fase. */
@@ -572,6 +586,8 @@ export class Sessao {
 
     this.tempoParado += dt;
     if (this.concluida || !this.energizado) return saida;
+    // Algo está esquentando e vai desarmar ou queimar: a consequência vem antes da explicação.
+    if (this.circuito.componentes.some((c) => (c.estado.calor ?? 0) > 0)) return saida;
 
     if (this.objetivosDeMedida(this.circuito)) {
       const falha = this.fase.objetivos.map((o) => this.falhaDeComportamento(o)).find(Boolean);
@@ -600,7 +616,7 @@ export class Sessao {
   private explicarEvento(e: Evento): Ocorrencia {
     const nominais = this.componente(e.alvo)!;
     if (e.tipo === 'lampada-queimou') {
-      return this.registrar(e.tipo, { nominal: volts(nominais.tensao ?? 127), tensao: volts(e.tensao) }, e.alvo);
+      return this.registrar(e.tipo, { nominal: dePlaca(nominais.tensao ?? 127), tensao: volts(e.tensao) }, e.alvo);
     }
     const dados = { corrente: amperes(e.corrente), nominal: numero(nominais.corrente ?? 10, 0) };
     if (e.causa === 'sobrecarga') this.pedidoErrado = true;
@@ -668,7 +684,7 @@ export class Sessao {
       }
       const baixa = vivas.find((l) => l.valor < o.min);
       const alta = vivas.find((l) => l.valor > o.max);
-      const pedida = numero((o.min + o.max) / 2);
+      const pedida = dePlaca((o.min + o.max) / 2);
       if (o.medir === 'corrente' && (baixa || alta)) {
         this.pedidoErrado = true;
         const corrente = amperes((baixa ?? alta)!.valor);
@@ -677,7 +693,7 @@ export class Sessao {
       if (baixa) {
         return this.registrar('lampada-fraca', {
           tensao: volts(baixa.valor),
-          nominal: volts(baixa.comp.tensao ?? 127),
+          nominal: dePlaca(baixa.comp.tensao ?? 127),
         });
       }
       if (boas.length < (o.quantidade ?? 1)) {

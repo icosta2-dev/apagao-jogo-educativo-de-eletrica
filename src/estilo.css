@@ -160,6 +160,8 @@ body[data-tela='bancada'] #palco { grid-area: palco; }
 
 #ordem { padding: 14px; background: var(--papel); color: var(--tinta); border-radius: 2px; box-shadow: 0 6px 14px #0005; }
 #ordem h2 { color: var(--tinta-fraca); margin-bottom: 4px; }
+#ordem { position: relative; }
+#ler-tudo { position: absolute; inset: auto 0 0; padding: 22px 9px 4px; border: 0; background: linear-gradient(#fdf8ea00, var(--papel) 52%); color: #a2301d; font: 700 14px/1.2 var(--rotulo); text-align: right; cursor: pointer; }
 #pedido.mudou { animation: mudou 2.4s; }
 @keyframes mudou { 0%, 60% { background: #ffdf7d; } }
 
@@ -225,7 +227,7 @@ body[data-tela='bancada'] #palco { grid-area: palco; }
 #cartao b { display: block; font: 700 16px/1.2 var(--rotulo); }
 #cartao span { font: 500 15px/1.2 var(--rotulo); color: var(--luz); }
 #cartao .aprox { width: 40px; height: 40px; border: 0; border-radius: 4px; background: var(--borracha); }
-#lupa { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
+#lupa { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
 #lupa button { width: 40px; height: 40px; border: 0; border-radius: 4px; background: #0f282dcc; font-size: 24px; }
 #guia:not([hidden]) ~ #lupa { top: auto; bottom: 10px; }
 
@@ -287,7 +289,7 @@ body:not([data-tela='bancada']) #palco { grid-area: 1 / 1; }
   box-shadow: 0 6px 14px #0009, inset 0 0 0 1px #a49c84;
   transition: transform 0.12s;
 }
-.modulo:hover:not(:disabled) { transform: translateY(-4px); }
+@media (hover: hover) { .modulo:hover:not(:disabled) { transform: translateY(-4px); } }
 .modulo .alavanca { grid-row: 1 / 4; position: relative; border-radius: 4px; background: #24282a; }
 .modulo .alavanca::before { content: ''; position: absolute; inset: 50% 4px 4px; border-radius: 3px; background: #5a6468; box-shadow: inset 0 -5px 0 #7c888d; }
 .modulo.resolvida .alavanca { background: #d5402b; }
@@ -317,6 +319,9 @@ dialog::backdrop { background: #06131699; }
 .dialogo[open] { display: flex; flex-direction: column; }
 .dialogo.larga { width: min(720px, calc(100vw - 24px)); }
 .dialogo h2 { padding: 18px 24px 0; font: 700 25px/1.15 var(--rotulo); }
+/* Fica embaixo e com fundo claro, para a consequência na bancada continuar à vista. */
+.dialogo.explicacao { width: min(640px, calc(100vw - 24px)); margin-bottom: 88px; }
+.dialogo.explicacao::backdrop { background: #06131655; }
 .dialogo.explicacao h2 { padding: 13px 24px; background: var(--perigo); color: #fff; }
 .dialogo.choque h2 { background: #1a1a17; color: #ffd23f; }
 .dialogo .corpo { padding: 12px 24px 4px; overflow-y: auto; display: grid; gap: 10px; }
@@ -405,8 +410,7 @@ dialog :focus-visible { outline-color: #d08a12; }
 #clarao.ativo { animation: clarao 0.75s steps(9); }
 @keyframes clarao { 0%, 24%, 52% { opacity: 1; } 12%, 38% { opacity: 0.15; } 100% { opacity: 0; } }
 
-#abrindo, #gire { position: fixed; z-index: 5; left: 0; right: 0; text-align: center; pointer-events: none; }
-#abrindo { top: 46%; font: 400 24px/1.2 var(--estencil); color: var(--luz); }
+#abrindo { position: fixed; z-index: 5; left: 0; right: 0; top: 46%; text-align: center; pointer-events: none; font: 400 24px/1.2 var(--estencil); color: var(--luz); }
 #abrindo.erro { pointer-events: auto; font: 500 18px/1.45 var(--texto); padding: 0 24px; }
 body:not([data-tela='abrindo']) #abrindo { display: none; }
 #gire { display: none; }
@@ -421,7 +425,7 @@ body:not([data-tela='abrindo']) #abrindo { display: none; }
 /* ---------- celular deitado: os comandos vão para a coluna da direita ---------- */
 
 @media (max-height: 520px) and (orientation: landscape) {
-  :root { --barra: 40px; --gaveta: 96px; --painel: 192px; --comandos: 0px; }
+  :root { --barra: 40px; --gaveta: 96px; --painel: clamp(176px, 25vw, 224px); --comandos: 0px; }
   body[data-tela='bancada'] #app {
     grid-template: var(--barra) minmax(0, 1fr) auto / var(--gaveta) minmax(0, 1fr) var(--painel);
     grid-template-areas: 'barra barra barra' 'gaveta palco painel' 'gaveta palco comandos';
@@ -442,16 +446,16 @@ body:not([data-tela='abrindo']) #abrindo { display: none; }
 
   #painel { padding: 6px; gap: 6px; }
   #multimetro { padding: 6px; border-radius: 9px; box-shadow: none; }
-  #visor { font-size: 25px; line-height: 1.25; }
+  #visor { font-size: 24px; line-height: 1.12; }
   #modos { margin-top: 5px; gap: 4px; }
   #modos button { min-height: 40px; }
   #modos span { display: none; }
   #instrucao { font-size: 13px; line-height: 1.15; margin-top: 4px; min-height: 0; }
   #visor:not(.ligado) { opacity: 0.6; }
   .lcd:has(#visor:not(.ligado)) ~ #instrucao { display: none; }
-  #ordem { flex: 1 1 0; min-height: 44px; padding: 7px 9px; overflow-y: auto; font-size: 14px; line-height: 1.25; }
+  #ordem { flex: 1 1 0; min-height: 44px; padding: 4px 8px; overflow: hidden; font-size: 14px; line-height: 1.17; }
 
-  #comandos { display: grid; gap: 6px; padding: 0 6px 6px; background: #122c31; }
+  #comandos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 0 6px 6px; background: #122c31; }
   .servico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .servico button { min-width: 0; min-height: 44px; padding: 13px 1px 2px; font-size: 13px; line-height: 1; text-align: center; }
   .servico button::before { left: 50%; top: 5px; width: 9px; height: 9px; margin: 0 0 0 -5px; }
@@ -470,14 +474,15 @@ body:not([data-tela='abrindo']) #abrindo { display: none; }
   #avisos { margin-top: 54px; font-size: 14px; }
   #trilho { padding-top: 22px; }
   .trilho-din { padding: 5px 14px 9px; background-position-y: 33px; }
-  .modulo { width: 154px; height: 86px; padding: 8px 9px; column-gap: 8px; grid-template-columns: 26px 1fr; }
-  .modulo .nome { font-size: 16px; }
+  .modulo { width: 154px; height: 86px; padding: 6px 9px; column-gap: 8px; grid-template-columns: 26px 1fr; }
+  .modulo .nome { font-size: 15.5px; line-height: 1.08; }
   .modulo .numero, .modulo .estado { font-size: 14px; }
   .estrelas svg { width: 18px; height: 18px; }
 
   .dialogo { width: min(640px, calc(100vw - 24px)); }
   .dialogo h2 { padding: 11px 20px 0; font-size: 21px; }
-  .dialogo.explicacao h2 { padding: 8px 20px; }
+  .dialogo.explicacao { margin-bottom: 6px; }
+  .dialogo.explicacao h2 { padding: 7px 20px; }
   .dialogo .corpo { padding: 8px 20px 2px; gap: 7px; line-height: 1.35; }
   .acoes { padding: 9px 20px 11px; }
   .resultado { gap: 5px; }
@@ -513,8 +518,8 @@ body:not([data-tela='abrindo']) #abrindo { display: none; }
   #modos button { min-height: 42px; }
   #modos span { display: none; }
   #instrucao { font-size: 13px; line-height: 1.2; margin-top: 5px; }
-  #ordem { flex: 1; padding: 8px 10px; font-size: 15px; line-height: 1.3; overflow-y: auto; }
-  #comandos { display: grid; gap: 7px; padding: 4px 8px 8px; background: #122c31; }
+  #ordem { flex: 1; padding: 8px 10px; font-size: 15px; line-height: 1.3; overflow: hidden; }
+  #comandos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 4px 8px 8px; background: #122c31; }
   .servico button { flex: 1; min-width: 0; min-height: 46px; padding: 0 4px 0 25px; font-size: 15px; }
   .servico button::before { left: 7px; width: 11px; height: 11px; margin-top: -6px; }
   .faixa { padding: 5px; }
@@ -524,7 +529,7 @@ body:not([data-tela='abrindo']) #abrindo { display: none; }
   .recado { bottom: 45%; }
   #cartao { white-space: normal; width: calc(100% - 20px); }
   #cartao > div { flex: 1; }
-  body[data-tela='bancada'] #gire { display: block; top: calc(var(--barra) + 6px); font: 600 14px/1.2 var(--rotulo); color: var(--apagado); animation: sumir 6s forwards; }
+  #gire { display: block; position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 600 15px/1.2 var(--rotulo); color: #f3dcb8; pointer-events: none; animation: sumir 9s forwards; }
   @keyframes sumir { 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
   #topo-do-mapa { flex-wrap: wrap; gap: 6px 12px; padding: 12px 14px 30px; }

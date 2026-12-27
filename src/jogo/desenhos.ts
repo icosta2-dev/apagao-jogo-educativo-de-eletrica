@@ -62,7 +62,7 @@ function quadro(tensao: number): string {
     ${barra(184, '#2f8f55', 'TERRA', 'T')}`;
 }
 
-function disjuntor(n: Nominais, c: Componente['estado'], rotulo?: string): string {
+function disjuntor(n: Nominais, c: Componente['estado']): string {
   const ligado = c.ligado;
   return `${sombra(-34, -74, 68, 148, 4)}
     <rect x="-34" y="-74" width="68" height="148" rx="4" fill="url(#marfim)" stroke="#a49c84" stroke-width="1.5"/>
@@ -74,8 +74,7 @@ function disjuntor(n: Nominais, c: Componente['estado'], rotulo?: string): strin
         ? '<rect x="-11" y="-28" width="22" height="24" rx="2" fill="#4b5357"/><rect x="-11" y="-28" width="22" height="5" fill="#7b868b"/><rect x="-11" y="2" width="22" height="20" fill="#d5402b"/><path d="M0 6V18" stroke="#fff" stroke-width="3"/>'
         : '<rect x="-11" y="-2" width="22" height="24" rx="2" fill="#4b5357"/><rect x="-11" y="17" width="22" height="5" fill="#7b868b"/><rect x="-11" y="-28" width="22" height="22" fill="#2f8f55"/><circle cx="0" cy="-17" r="5.5" fill="none" stroke="#fff" stroke-width="2.6"/>'
     }
-    ${texto(0, 37, `C${numero(n.corrente ?? 10, 0)}`, 14, '#2b2b26', 700)}
-    ${rotulo ? etiqueta(0, -95, rotulo, 17) : ''}`;
+    ${texto(0, 37, `C${numero(n.corrente ?? 10, 0)}`, 14, '#2b2b26', 700)}`;
 }
 
 function seccionadora(n: Nominais, c: Componente['estado']): string {
@@ -102,7 +101,7 @@ function bateria(tensao: number): string {
     ${texto(0, 1, 'CORRENTE CONTÍNUA', 11, '#2b2416', 700)}${texto(0, 37, `${numero(tensao, 0)} V`, 34, '#fff', 700)}`;
 }
 
-function interruptor(c: Componente['estado'], rotulo?: string): string {
+function interruptor(c: Componente['estado']): string {
   return `${sombra(-52, -52, 104, 104, 10)}
     <path d="M-72 0H-46M46 0H72" stroke="url(#latao)" stroke-width="10"/>
     <rect x="-52" y="-52" width="104" height="104" rx="10" fill="url(#porcelana)" stroke="#aeb5b2" stroke-width="1.5"/>
@@ -112,13 +111,12 @@ function interruptor(c: Componente['estado'], rotulo?: string): string {
       c.fechado
         ? '<rect x="-18" y="-28" width="36" height="28" fill="#dfe4e1"/><rect x="-18" y="0" width="36" height="30" fill="#ffffff"/><rect x="-18" y="26" width="36" height="4" fill="#c6ccc9"/><circle cx="0" cy="-15" r="4" fill="#d5402b"/>'
         : '<rect x="-18" y="-28" width="36" height="28" fill="#ffffff"/><rect x="-18" y="-28" width="36" height="4" fill="#c6ccc9"/><rect x="-18" y="0" width="36" height="30" fill="#dfe4e1"/><circle cx="0" cy="-13" r="4" fill="#fff" stroke="#8d9693" stroke-width="1.5"/>'
-    }
-    ${rotulo ? etiqueta(0, 60, rotulo, 14) : ''}`;
+    }`;
 }
 
 const BULBO = 'M-17 18C-17 0 -45 -6 -45 -32A45 43 0 0 1 45 -32C45 -6 17 0 17 18Z';
 
-function lampada(n: Nominais, c: Componente['estado'], rotulo?: string): string {
+function lampada(n: Nominais, c: Componente['estado']): string {
   const filamento = c.queimado
     ? '<path d="M-7 16L-15 -20L-9 -26M7 16L15 -20L12 -12" stroke="#c7b39c" stroke-width="2" fill="none"/>'
     : '<path d="M-7 16L-15 -20M7 16L15 -20" stroke="#7d8a8a" stroke-width="2"/><path d="M-15 -20L-10 -28L-5 -18L0 -28L5 -18L10 -28L15 -20" stroke="#6a5a3a" stroke-width="2" fill="none"/>';
@@ -129,8 +127,7 @@ function lampada(n: Nominais, c: Componente['estado'], rotulo?: string): string 
     ${filamento}
     <path d="${BULBO}" fill="url(#${c.queimado ? 'fuligem' : 'vidro'})" stroke="#a9c0c0" stroke-width="1.6"/>
     <path d="M-31 -42C-28 -58 -16 -65 -6 -67" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="${c.queimado ? 0.25 : 0.85}"/>
-    ${texto(0, 60, `${numero(n.tensao ?? 127, 0)} V`, 21, '#24302f', 700)}
-    ${rotulo ? etiqueta(0, -88, rotulo, 15) : ''}`;
+    ${texto(0, 60, `${numero(n.tensao ?? 127, 0)} V`, 21, '#24302f', 700)}`;
 }
 
 const ESPIRAS = Array.from({ length: 15 }, (_, i) => `M${-54 + i * 7.4} 12L${-50 + i * 7.4} -24`).join('');
@@ -143,13 +140,12 @@ function resistencia(n: Nominais): string {
     ${etiqueta(0, 26, `${numero(n.ohms ?? 25, Number.isInteger(n.ohms) ? 0 : 1)} Ω`, 22)}`;
 }
 
-function conector(rotulo?: string): string {
+function conector(): string {
   const posicoes = [-60, -20, 20, 60];
   return `${sombra(-78, -30, 156, 54, 6)}
     <rect x="-78" y="-30" width="156" height="54" rx="6" fill="#d7dedb" stroke="#8b9693" stroke-width="1.5"/>
     <rect x="-72" y="14" width="144" height="6" fill="url(#cobre)"/>
-    ${posicoes.map((x) => `<rect x="${x - 15}" y="-25" width="30" height="32" rx="4" fill="#ef7f1a" stroke="#a9530a" stroke-width="1.2"/><rect x="${x - 15}" y="-25" width="30" height="8" rx="4" fill="#ffab5c"/><path d="M${x} 20V34" stroke="url(#cobre)" stroke-width="7"/>`).join('')}
-    ${rotulo ? etiqueta(0, -36, rotulo, 14) : ''}`;
+    ${posicoes.map((x) => `<rect x="${x - 15}" y="-25" width="30" height="32" rx="4" fill="#ef7f1a" stroke="#a9530a" stroke-width="1.2"/><rect x="${x - 15}" y="-25" width="30" height="8" rx="4" fill="#ffab5c"/><path d="M${x} 20V34" stroke="url(#cobre)" stroke-width="7"/>`).join('')}`;
 }
 
 const moldura = (chave: string, largura: number, altura: number, dentro: string): Desenho => ({
@@ -161,26 +157,33 @@ const moldura = (chave: string, largura: number, altura: number, dentro: string)
 
 /** Desenho de uma peça no estado atual. Defeitos escondidos nunca aparecem aqui. */
 export function desenharPeca(
-  peca: Nominais & { tipo: Componente['tipo']; rotulo?: string },
+  peca: Nominais & { tipo: Componente['tipo'] },
   estado: Componente['estado'],
 ): Desenho {
   const { w, h } = FORMAS[peca.tipo];
   const largura = (w + 1.8) * U;
   const altura = (h + 1.4) * U;
   const { ligado = false, queimado = false, fechado = false } = estado;
-  const chave = [peca.tipo, peca.tensao, peca.corrente, peca.ohms, peca.rotulo, ligado, queimado, fechado].join('|');
+  const chave = [peca.tipo, peca.tensao, peca.corrente, peca.ohms, ligado, queimado, fechado].join('|');
   const dentro = {
     rede: () => quadro(peca.tensao ?? 127),
     bateria: () => bateria(peca.tensao ?? 12),
-    disjuntor: () => disjuntor(peca, estado, peca.rotulo),
+    disjuntor: () => disjuntor(peca, estado),
     seccionadora: () => seccionadora(peca, estado),
-    interruptor: () => interruptor(estado, peca.rotulo),
-    lampada: () => lampada(peca, estado, peca.rotulo),
+    interruptor: () => interruptor(estado),
+    lampada: () => lampada(peca, estado),
     resistencia: () => resistencia(peca),
-    conector: () => conector(peca.rotulo),
+    conector: () => conector(),
   }[peca.tipo]();
   return moldura(chave, largura, altura, dentro);
 }
+
+/** Altura da etiqueta em relação ao centro da peça. */
+export const ALTURA_DA_ETIQUETA: Partial<Record<Componente['tipo'], number>> = { disjuntor: -95, interruptor: 60, lampada: -88, conector: -36 };
+
+/** Fica por cima de fios e brilhos, para continuar legível. */
+export const desenharEtiqueta = (rotulo: string): Desenho =>
+  moldura(`etiqueta|${rotulo}`, rotulo.length * 8 + 40, 28, etiqueta(0, 0, rotulo, 16));
 
 /** Camada de luz por cima da lâmpada ou da resistência quente. A intensidade vem do jogo. */
 export function desenharBrilho(tipo: 'lampada' | 'resistencia'): Desenho {
