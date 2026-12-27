@@ -21,11 +21,11 @@ Um jogo de navegador, em português do Brasil, para aprender a base de elétrica
 | Aparelho | Computador e celular |
 | Rede | 127/220 V, 60 Hz |
 | Mexer sem desligar, bloquear e testar | O jogo deixa, mas tem choque e perda da estrela de segurança |
-| Onde fica o projeto | GitHub privado |
+| Onde fica o projeto | GitHub público (antes seria privado) |
 
 ### Como você vai jogar
 
-O GitHub privado não gera um link de jogo no plano gratuito, e o celular precisa de um. Proponho dois caminhos:
+O celular precisa de um link para abrir o jogo. São dois caminhos:
 
 1. **Link privado do Claude**, para computador e celular. Só você abre, com a sua conta. Atualizo a cada bairro.
 2. **No seu computador**, a partir do GitHub, com Node.js e dois comandos. É o caminho para testar as fases que você criar.
