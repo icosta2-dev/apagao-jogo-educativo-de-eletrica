@@ -1,12 +1,12 @@
 # Apagão: plano do jogo
 
-Status: **aprovado em 27/12/2026**. Em construção: bairro Casa.
+Status: **aprovado em 27/12/2026**. Bairro Casa pronto para você jogar. A Padaria só começa depois do seu retorno.
 
 Este plano não traz as respostas das fases nem diz quais são os defeitos, porque o jogador é você.
 
 ## 1. O que vamos fazer
 
-Um jogo de navegador, em português do Brasil, para aprender a base de elétrica e automação montando circuitos, errando e vendo a consequência. A cidade está no escuro, você é o técnico, e cada fase resolvida acende um prédio no mapa.
+Um jogo de navegador, em português do Brasil, para aprender a base de elétrica e automação montando circuitos, errando e vendo a consequência. A cidade está no escuro, quem conserta é você, e cada fase resolvida acende um prédio no mapa.
 
 **O que faria o jogo falhar, mesmo funcionando:**
 
@@ -30,7 +30,7 @@ O GitHub privado não gera um link de jogo no plano gratuito, e o celular precis
 1. **Link privado do Claude**, para computador e celular. Só você abre, com a sua conta. Atualizo a cada bairro.
 2. **No seu computador**, a partir do GitHub, com Node.js e dois comandos. É o caminho para testar as fases que você criar.
 
-O link ainda não foi testado com este jogo; isso faz parte da primeira entrega. Se não funcionar bem, o celular abre o jogo pelo Wi-Fi, com o computador ligado.
+O link existe desde a entrega da Casa. Se não funcionar bem no seu celular, abra o jogo pelo Wi-Fi, com o computador ligado (veja o LEIAME).
 
 **Limite:** o progresso fica salvo no navegador de cada aparelho. O que você fizer no celular não aparece no computador, e limpar os dados do navegador apaga tudo.
 
