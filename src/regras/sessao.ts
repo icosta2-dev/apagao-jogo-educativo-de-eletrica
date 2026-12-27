@@ -296,14 +296,22 @@ export class Sessao {
     }
   }
 
-  private mesmoPonto(a: string, b: string): boolean {
+  /** Cor do fio conforme a ponta: neutro, terra ou fase. Não revela fio partido. */
+  corDoFio(id: string): 'fase' | 'neutro' | 'terra' {
+    const f = this.fio(id)!;
+    const chegaEm = (borne: string) => this.mesmoPonto(f.de, borne, true);
+    if (chegaEm(this.referencias[0]!)) return 'neutro';
+    return this.referencias[1] && chegaEm(this.referencias[1]) ? 'terra' : 'fase';
+  }
+
+  private mesmoPonto(a: string, b: string, ignorarDefeito = false): boolean {
     const vistos = new Set([a]);
     const fila = [a];
     while (fila.length) {
       const atual = fila.pop()!;
       if (atual === b) return true;
       const vizinhos = this.circuito.fios
-        .filter((f) => !f.defeito && (f.de === atual || f.para === atual))
+        .filter((f) => (ignorarDefeito || !f.defeito) && (f.de === atual || f.para === atual))
         .map((f) => (f.de === atual ? f.para : f.de));
       const comp = this.componente(atual.split('.')[0]!);
       if (comp?.tipo === 'conector') vizinhos.push(...bornesDe(comp));

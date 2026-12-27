@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Apagão</title>
+    <meta
+      name="claude:search"
+      content="Apagão é um jogo em português para aprender elétrica básica montando circuitos em uma bancada. A cidade está sem luz e cada fase resolvida acende um prédio. O bairro Casa ensina circuito fechado, Lei de Ohm, série e paralelo, com multímetro, choque, disjuntor e estrelas."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1f24" />
+  </head>
+  <body data-tela="abrindo">
+    <main id="app">
+      <div id="palco" aria-label="Bancada e mapa"></div>
+
+      <header id="barra" class="so-bancada">
+        <button type="button" class="botao discreto" id="voltar">Mapa</button>
+        <h1 id="titulo"></h1>
+        <span id="estrelas"></span>
+        <button type="button" class="botao discreto" id="dica">Dica</button>
+        <button type="button" class="botao discreto" id="recomecar">Recomeçar</button>
+        <button type="button" class="botao discreto aprox" id="simplificado" aria-label="O que é simplificado nesta fase">≈</button>
+        <button type="button" class="botao discreto abre-caderno">Caderno</button>
+      </header>
+
+      <aside id="gaveta" class="so-bancada" aria-label="Gaveta de peças">
+        <h2>Gaveta</h2>
+        <div id="itens"></div>
+      </aside>
+
+      <aside id="painel" class="so-bancada">
+        <section id="multimetro" aria-label="Multímetro">
+          <div class="lcd">
+            <output id="visor">OFF</output>
+          </div>
+          <div id="modos" role="group" aria-label="O que medir">
+            <button type="button" data-modo="tensao" aria-pressed="false" aria-label="Medir tensão"><b>V</b><span>tensão</span></button>
+            <button type="button" data-modo="corrente" aria-pressed="false" aria-label="Medir corrente"><b>A</b><span>corrente</span></button>
+            <button type="button" data-modo="continuidade" aria-pressed="false" aria-label="Medir continuidade"><b>Ω</b><span>contin.</span></button>
+          </div>
+          <p id="instrucao"></p>
+        </section>
+        <section id="ordem" aria-label="Pedido do morador">
+          <h2>O pedido</h2>
+          <p id="pedido"></p>
+        </section>
+      </aside>
+
+      <footer id="comandos" class="so-bancada" aria-label="Comandos">
+        <div class="servico">
+          <button type="button" id="desligar"><span>Desligar</span></button>
+          <button type="button" id="bloquear"><span>Bloquear</span></button>
+          <button type="button" id="testar"><span>Testar</span></button>
+        </div>
+        <div class="faixa"><button type="button" id="energizar"><span>ENERGIZAR</span></button></div>
+      </footer>
+
+      <div id="sobre-a-bancada" class="so-bancada">
+        <p id="guia" role="status" hidden></p>
+        <div id="cartao" hidden></div>
+        <div id="lupa" role="group" aria-label="Aproximação">
+          <button type="button" id="mais" aria-label="Aproximar">+</button>
+          <button type="button" id="menos" aria-label="Afastar">−</button>
+        </div>
+      </div>
+
+      <header id="topo-do-mapa" class="so-mapa">
+        <h1>Apagão</h1>
+        <p id="resumo"></p>
+        <button type="button" class="botao" id="problemas" hidden></button>
+        <button type="button" class="botao abre-caderno">Caderno</button>
+      </header>
+      <p id="avisos" class="so-mapa" hidden></p>
+      <nav id="trilho" class="so-mapa" aria-label="Fases do bairro"></nav>
+    </main>
+
+    <p id="abrindo">Abrindo o Apagão…</p>
+    <p id="gire">Deitar o celular deixa a bancada maior.</p>
+    <p id="recado" class="recado" role="status"></p>
+    <div id="clarao" aria-hidden="true"></div>
+    <script type="module" src="/src/principal.ts"></script>
+  </body>
+</html>
