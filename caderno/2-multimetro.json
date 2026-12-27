@@ -1,0 +1,14 @@
+{
+  "id": "multimetro",
+  "ordem": 2,
+  "titulo": "Multímetro",
+  "abreCom": "casa-1",
+  "resumo": [
+    "Tensão se mede entre dois pontos. Corrente se mede no fio. Continuidade mostra se o caminho está inteiro, e só vale com o circuito desligado.",
+    "Tensão sem corrente é sinal de caminho aberto."
+  ],
+  "formulas": ["V em paralelo", "A em série"],
+  "legenda": "V: volts. A: ampères. Ω: ohms.",
+  "simbolos": ["voltimetro", "amperimetro"],
+  "naVidaReal": "O multímetro comum entra em série para medir corrente. Medir por fora do fio, como no jogo, exige alicate amperímetro."
+}

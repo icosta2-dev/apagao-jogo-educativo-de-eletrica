@@ -1,0 +1,53 @@
+{
+  "$schema": "../fase.schema.json",
+  "id": "casa-2",
+  "bairro": "casa",
+  "ordem": 2,
+  "titulo": "Água quente",
+  "conceito": "lei-de-ohm",
+  "pedido": "O aquecedor de água está sem resistência. O manual pede 5 A em 127 V. Escolha a resistência certa.",
+  "aula": "Tensão, corrente e resistência andam juntas: V = R × I. Quem quer a corrente faz I = V ÷ R. Quem quer a resistência faz R = V ÷ I.",
+  "fonte": { "tipo": "rede", "tensao": 127 },
+  "bancada": [
+    { "id": "DJ1", "tipo": "disjuntor", "corrente": 10, "x": 2.75, "y": 3.6, "fixo": true }
+  ],
+  "gaveta": [
+    { "tipo": "resistencia", "ohms": 8.5, "quantidade": 1 },
+    { "tipo": "resistencia", "ohms": 15.9, "quantidade": 1 },
+    { "tipo": "resistencia", "ohms": 25.4, "quantidade": 1 },
+    { "tipo": "resistencia", "ohms": 31.8, "quantidade": 1 },
+    { "tipo": "resistencia", "ohms": 50.8, "quantidade": 1 }
+  ],
+  "objetivos": [
+    { "medir": "corrente", "em": "resistencia", "min": 4.85, "max": 5.15 }
+  ],
+  "limiteComponentes": 1,
+  "alguemReliga": true,
+  "mudaAoErrar": true,
+  "variacoes": [
+    { "objetivos": [{"medir": "corrente", "em": "resistencia", "min": 4.85, "max": 5.15}] },
+    {
+      "pedido": "O aquecedor de água está sem resistência. O manual pede 4 A em 127 V. Escolha a resistência certa.",
+      "objetivos": [
+        { "medir": "corrente", "em": "resistencia", "min": 3.88, "max": 4.12 }
+      ]
+    },
+    {
+      "pedido": "O aquecedor de água está sem resistência. O manual pede 2,5 A em 127 V. Escolha a resistência certa.",
+      "objetivos": [
+        { "medir": "corrente", "em": "resistencia", "min": 2.42, "max": 2.58 }
+      ]
+    },
+    {
+      "pedido": "O aquecedor de água está sem resistência. O manual pede 8 A em 127 V. Escolha a resistência certa.",
+      "objetivos": [
+        { "medir": "corrente", "em": "resistencia", "min": 7.76, "max": 8.24 }
+      ]
+    }
+  ],
+  "dicas": [
+    "A tensão é sempre 127 V. O manual diz a corrente. Falta só uma das três grandezas.",
+    "Use R = V ÷ I e procure na gaveta o valor mais próximo."
+  ],
+  "aoConcluir": "A tensão da rede é fixa. Foi a resistência que você escolheu que definiu a corrente."
+}

@@ -1,0 +1,71 @@
+{
+  "fase": "chamado-serie",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "colocar lampada 10.5 5 L1",
+        "colocar lampada 14 5 L2",
+        "colocar lampada 17.5 5 L3",
+        "fio CH1.saida L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b L3.a",
+        "fio L3.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 1,
+      "passos": [
+        "colocar lampada 10.5 5 L1",
+        "colocar lampada 14 5 L2",
+        "colocar lampada 17.5 5 L3",
+        "colocar lampada 21 5 L4",
+        "fio CH1.saida L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b L3.a",
+        "fio L3.b L4.a",
+        "fio L4.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    }
+  ],
+  "erros": [
+    {
+      "variacao": 0,
+      "passos": [
+        "colocar lampada 10.5 5 L1",
+        "colocar lampada 14 5 L2",
+        "fio CH1.saida L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "lampada-queimou"
+    },
+    {
+      "variacao": 0,
+      "passos": [
+        "colocar lampada 10.5 5 L1",
+        "colocar lampada 14 5 L2",
+        "colocar lampada 17.5 5 L3",
+        "colocar lampada 21 5 L4",
+        "fio CH1.saida L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b L3.a",
+        "fio L3.b L4.a",
+        "fio L4.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "lampada-fraca"
+    }
+  ]
+}

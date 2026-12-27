@@ -1,0 +1,75 @@
+{
+  "$schema": "../fase.schema.json",
+  "id": "casa-5",
+  "bairro": "casa",
+  "ordem": 5,
+  "titulo": "Tem algo errado",
+  "conceito": "defeito",
+  "tipo": "defeito",
+  "pedido": "Esta instalação funcionava até ontem. Encontre o defeito e troque só o que for preciso. As três lâmpadas têm que acender com brilho total.",
+  "fonte": { "tipo": "rede", "tensao": 127 },
+  "bancada": [
+    { "id": "DJ1", "tipo": "disjuntor", "corrente": 10, "x": 2.75, "y": 3.6, "fixo": true },
+    { "id": "CX", "tipo": "conector", "x": 9.5, "y": 1.6, "rotulo": "Fase" },
+    { "id": "INT1", "tipo": "interruptor", "x": 9.5, "y": 6, "fechado": true, "rotulo": "Sala" },
+    { "id": "INT2", "tipo": "interruptor", "x": 15.5, "y": 8, "fechado": true, "rotulo": "Quarto e corredor" },
+    { "id": "L1", "x": 14.5, "y": 3.3, "rotulo": "Sala", "tipo": "lampada", "tensao": 127, "potencia": 60 },
+    { "id": "L2", "x": 21, "y": 3.6, "rotulo": "Quarto", "tipo": "lampada", "tensao": 127, "potencia": 60 },
+    { "id": "L3", "x": 21, "y": 9.6, "rotulo": "Corredor", "tipo": "lampada", "tensao": 127, "potencia": 60 }
+  ],
+  "fios": [
+    { "id": "CHEGADA", "de": "DJ1.saida", "para": "CX.1" },
+    { "id": "FASE-SALA", "de": "CX.2", "para": "INT1.a" },
+    { "id": "FASE-QUARTO", "de": "CX.3", "para": "INT2.a" },
+    { "id": "RETORNO-SALA", "de": "INT1.b", "para": "L1.a" },
+    { "id": "RETORNO-QUARTO", "de": "INT2.b", "para": "L2.a" },
+    { "id": "RETORNO-CORREDOR", "de": "INT2.b", "para": "L3.a" },
+    { "id": "NEUTRO-SALA", "de": "L1.b", "para": "QUADRO.N" },
+    { "id": "NEUTRO-QUARTO", "de": "L2.b", "para": "QUADRO.N" },
+    { "id": "NEUTRO-CORREDOR", "de": "L3.b", "para": "QUADRO.N" }
+  ],
+  "gaveta": [],
+  "objetivos": [
+    { "medir": "tensao", "em": "lampada", "quantidade": 3, "min": 120, "max": 134 }
+  ],
+  "limiteComponentes": 1,
+  "alguemReliga": true,
+  "variacoes": [
+    {
+      "defeito": {
+        "alvo": "NEUTRO-QUARTO",
+        "tipo": "aberto",
+        "explicacao": "O neutro da lâmpada do quarto estava partido por dentro da capa. Sem a volta, não há corrente. Por isso havia tensão dos dois lados da lâmpada e mesmo assim ela não acendia."
+      }
+    },
+    {
+      "defeito": {
+        "alvo": "INT1",
+        "tipo": "mau-contato",
+        "ohms": 250,
+        "explicacao": "O interruptor da sala estava com mau contato. O contato ruim virava uma resistência em série e ficava com parte da tensão da lâmpada. Na vida real ele esquenta e pode causar incêndio."
+      }
+    },
+    {
+      "defeito": {
+        "alvo": "FASE-QUARTO",
+        "tipo": "aberto",
+        "explicacao": "O fio de fase que alimenta o interruptor do quarto e do corredor estava partido por dentro da capa. Como as duas lâmpadas dependem dele, as duas apagaram juntas."
+      }
+    },
+    {
+      "defeito": {
+        "alvo": "L3",
+        "tipo": "curto",
+        "explicacao": "O soquete da lâmpada do corredor estava em curto. Com o interruptor daquele circuito fechado, a fase encontrava o neutro sem carga no caminho, e o disjuntor desarmava."
+      }
+    },
+    {
+      "defeito": {
+        "alvo": "L1",
+        "tipo": "aberto",
+        "explicacao": "O filamento da lâmpada da sala estava rompido, sem sinal por fora. Havia 127 V nela, mas nenhuma corrente. A continuidade mostra isso com o circuito desligado."
+      }
+    }
+  ]
+}

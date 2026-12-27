@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fase do jogo Apagão",
+  "type": "object",
+  "required": ["id", "titulo", "conceito", "pedido", "fonte", "bancada", "gaveta", "objetivos", "limiteComponentes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "minLength": 1, "description": "Nome único da fase, sem espaços. Exemplo: casa-6" },
+    "bairro": { "enum": ["casa", "padaria", "oficina", "fabrica", "usina"], "description": "Bairro em que a fase aparece" },
+    "ordem": { "type": "number", "description": "Posição da fase dentro do bairro" },
+    "titulo": { "type": "string", "minLength": 1 },
+    "conceito": {
+      "enum": ["seguranca", "circuito-fechado", "lei-de-ohm", "serie", "paralelo", "defeito"],
+      "description": "O único conceito que a fase ensina"
+    },
+    "tipo": { "enum": ["normal", "defeito"], "description": "Em fase de defeito não há dicas, e o limite conta peças trocadas" },
+    "pedido": { "$ref": "#/definitions/pedido" },
+    "aula": { "type": "string", "description": "Explicação curta mostrada antes de começar" },
+    "fonte": {
+      "type": "object",
+      "required": ["tipo", "tensao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": { "enum": ["rede", "bateria"], "description": "rede: quadro com fase, neutro e terra. bateria: corrente contínua" },
+        "tensao": { "type": "number", "exclusiveMinimum": 0 },
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "bancada": { "$ref": "#/definitions/bancada" },
+    "fios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["de", "para"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "de": { "$ref": "#/definitions/borne" },
+          "para": { "$ref": "#/definitions/borne" },
+          "fixo": { "type": "boolean" }
+        }
+      }
+    },
+    "gaveta": { "$ref": "#/definitions/gaveta" },
+    "objetivos": { "$ref": "#/definitions/objetivos" },
+    "seguranca": { "type": "array", "items": { "enum": ["interruptor-na-fase"] } },
+    "limiteComponentes": { "$ref": "#/definitions/limite" },
+    "dicas": { "type": "array", "items": { "type": "string" } },
+    "guia": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["texto", "ate"],
+        "additionalProperties": false,
+        "properties": {
+          "texto": { "type": "string" },
+          "ate": {
+            "enum": [
+              "desligado", "bloqueado", "testado", "desbloqueado", "energizado", "caminho", "concluido",
+              "colocou:interruptor", "colocou:lampada", "colocou:resistencia", "colocou:conector"
+            ]
+          },
+          "destaque": { "enum": ["desligar", "bloquear", "testar", "energizar", "gaveta"] }
+        }
+      }
+    },
+    "explicacoes": {
+      "type": "object",
+      "description": "Texto próprio desta fase para um erro. Aceita {tensao}, {nominal}, {corrente} e {pedida}",
+      "additionalProperties": { "type": "string" }
+    },
+    "variacoes": {
+      "type": "array",
+      "description": "Uma variação é sorteada por tentativa e substitui os campos que trouxer",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pedido": { "$ref": "#/definitions/pedido" },
+          "objetivos": { "$ref": "#/definitions/objetivos" },
+          "bancada": { "$ref": "#/definitions/bancada" },
+          "gaveta": { "$ref": "#/definitions/gaveta" },
+          "limiteComponentes": { "$ref": "#/definitions/limite" },
+          "defeito": {
+            "type": "object",
+            "required": ["alvo", "tipo", "explicacao"],
+            "additionalProperties": false,
+            "properties": {
+              "alvo": { "type": "string", "description": "Id da peça ou do fio com defeito" },
+              "tipo": { "enum": ["aberto", "mau-contato", "curto"] },
+              "ohms": { "type": "number", "exclusiveMinimum": 0, "description": "Só para mau-contato" },
+              "explicacao": { "type": "string", "description": "Mostrada depois que o jogador resolve" }
+            }
+          }
+        }
+      }
+    },
+    "mudaAoErrar": { "type": "boolean" },
+    "alguemReliga": { "type": "boolean" },
+    "servico": { "type": "string" },
+    "pontoDeTeste": { "$ref": "#/definitions/borne" },
+    "jaPreparado": { "type": "boolean" },
+    "aoConcluir": { "type": "string" }
+  },
+  "definitions": {
+    "pedido": { "type": "string", "minLength": 1, "description": "O que o morador precisa" },
+    "limite": { "type": "integer", "minimum": 0, "description": "Máximo de peças para a terceira estrela. Proteção não conta" },
+    "borne": {
+      "type": "string",
+      "pattern": "^[^.\\s]+\\.[^.\\s]+$",
+      "description": "PEÇA.borne. Exemplos: DJ1.saida, INT1.a, L1.b, QUADRO.N, QUADRO.T, BATERIA.-"
+    },
+    "tensao": { "type": "number", "exclusiveMinimum": 0 },
+    "bancada": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tipo", "x", "y"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[^.\\s]+$" },
+          "tipo": { "enum": ["disjuntor", "seccionadora", "interruptor", "lampada", "resistencia", "conector"] },
+          "x": { "type": "number", "minimum": 0, "maximum": 24 },
+          "y": { "type": "number", "minimum": 0, "maximum": 14 },
+          "tensao": { "$ref": "#/definitions/tensao" },
+          "corrente": { "$ref": "#/definitions/tensao" },
+          "potencia": { "$ref": "#/definitions/tensao" },
+          "ohms": { "$ref": "#/definitions/tensao" },
+          "fixo": { "type": "boolean" },
+          "rotulo": { "type": "string" },
+          "ligado": { "type": "boolean" },
+          "fechado": { "type": "boolean" },
+          "queimado": { "type": "boolean" }
+        }
+      }
+    },
+    "gaveta": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "quantidade"],
+        "additionalProperties": false,
+        "properties": {
+          "tipo": { "enum": ["disjuntor", "interruptor", "lampada", "resistencia", "conector"] },
+          "quantidade": { "type": "integer", "minimum": 1 },
+          "tensao": { "$ref": "#/definitions/tensao" },
+          "corrente": { "$ref": "#/definitions/tensao" },
+          "potencia": { "$ref": "#/definitions/tensao" },
+          "ohms": { "$ref": "#/definitions/tensao" }
+        }
+      }
+    },
+    "objetivos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["em"],
+        "additionalProperties": false,
+        "properties": {
+          "medir": { "enum": ["tensao", "corrente"] },
+          "comportamento": { "enum": ["interruptor-apaga"] },
+          "em": { "type": "string", "description": "Tipo da peça (lampada) ou id de uma peça (L1)" },
+          "quantidade": { "type": "integer", "minimum": 1 },
+          "min": { "type": "number" },
+          "max": { "type": "number" }
+        }
+      }
+    }
+  }
+}

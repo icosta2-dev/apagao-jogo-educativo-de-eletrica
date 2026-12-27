@@ -1,0 +1,14 @@
+{
+  "id": "defeito",
+  "ordem": 7,
+  "titulo": "Como achar um defeito",
+  "abreCom": "casa-5",
+  "resumo": [
+    "Veja o que funciona e o que não funciona: o defeito está no que só a parte parada usa.",
+    "Meça antes de trocar. Tensão na carga e nenhuma corrente: a carga está aberta. Carga sem tensão: siga o caminho até achar onde a tensão some."
+  ],
+  "formulas": ["observar → medir → concluir → trocar"],
+  "legenda": "Trocar peça sem medir custa caro e pode deixar o defeito no lugar.",
+  "simbolos": ["voltimetro"],
+  "naVidaReal": "Defeito que aparece e some costuma ser mau contato. Ele esquenta e é causa comum de incêndio."
+}

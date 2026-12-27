@@ -1,0 +1,52 @@
+[
+  {
+    "quando": "sempre",
+    "jogo": "Três passos de segurança.",
+    "real": "A NR-10 também pede aterramento temporário, proteção das partes energizadas próximas e sinalização, com profissional autorizado."
+  },
+  {
+    "quando": "sempre",
+    "jogo": "A corrente é medida ao tocar no fio.",
+    "real": "O multímetro comum entra em série. Medir por fora exige alicate amperímetro."
+  },
+  {
+    "quando": "sempre",
+    "jogo": "Você leva choque e tenta de novo.",
+    "real": "Choque mata. O jogo não substitui aula prática com supervisão."
+  },
+  {
+    "quando": "rede",
+    "jogo": "A corrente alternada corre em um sentido só.",
+    "real": "Em 60 Hz ela inverte o sentido 120 vezes por segundo. O desenho mostra o caminho da energia, da fonte para a carga."
+  },
+  {
+    "quando": "rede",
+    "jogo": "O terra já vem ligado e o DR não aparece.",
+    "real": "A instalação precisa dos dois conforme a NBR 5410. O DR é essencial em área molhada."
+  },
+  {
+    "quando": "disjuntor",
+    "jogo": "O disjuntor desarma em poucos segundos na sobrecarga.",
+    "real": "Pode levar de segundos a muitos minutos, conforme a curva do disjuntor."
+  },
+  {
+    "quando": "seccionadora",
+    "jogo": "O fusível queima em poucos segundos na sobrecarga.",
+    "real": "O tempo depende do tipo do fusível e do tamanho da sobrecarga."
+  },
+  {
+    "quando": "lampada",
+    "jogo": "A lâmpada tem resistência fixa.",
+    "real": "A resistência do filamento sobe muito quando ele esquenta."
+  },
+  {
+    "quando": "lampada",
+    "jogo": "As lâmpadas são incandescentes.",
+    "real": "Elas saíram do mercado comum. O jogo usa porque são mais simples de calcular que LED."
+  },
+  {
+    "quando": "resistencia",
+    "jogo": "O aquecedor é só a resistência.",
+    "real": "Um aquecedor de verdade tem termostato, carcaça aterrada e circuito exclusivo com DR."
+  }
+]

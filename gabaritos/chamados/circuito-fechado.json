@@ -1,0 +1,12 @@
+{
+  "fase": "chamado-circuito-fechado",
+  "solucoes": [
+    { "variacao": 0, "passos": ["fio L1.b BATERIA.-", "desbloquear", "energizar", "esperar 4"] }
+  ],
+  "erros": [
+    {
+      "passos": ["fio CH1.saida BATERIA.-", "desbloquear", "energizar", "esperar 4"],
+      "espera": "fusivel-curto"
+    }
+  ]
+}

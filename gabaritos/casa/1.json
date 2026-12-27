@@ -1,0 +1,107 @@
+{
+  "fase": "casa-1",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar interruptor 10 4 INT1",
+        "colocar lampada 17 6 L1",
+        "fio DJ1.saida INT1.a",
+        "fio INT1.b L1.a",
+        "fio L1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "operar INT1",
+        "esperar 3"
+      ]
+    }
+  ],
+  "erros": [
+    {
+      "passos": ["colocar interruptor 10 4 INT1", "colocar lampada 17 6 L1", "fio DJ1.saida INT1.a"],
+      "espera": "choque"
+    },
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "fio DJ1.saida QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "curto"
+    },
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar interruptor 10 4 INT1",
+        "colocar lampada 17 6 L1",
+        "fio DJ1.saida INT1.a",
+        "fio INT1.b L1.a",
+        "desbloquear",
+        "energizar",
+        "operar INT1",
+        "esperar 4"
+      ],
+      "espera": "circuito-aberto"
+    },
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar interruptor 10 4 INT1",
+        "colocar lampada 17 6 L1",
+        "fio DJ1.saida L1.a",
+        "fio L1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "sem-interruptor"
+    },
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar interruptor 10 4 INT1",
+        "colocar lampada 17 6 L1",
+        "fio DJ1.saida L1.a",
+        "fio L1.b INT1.a",
+        "fio INT1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "operar INT1",
+        "esperar 4"
+      ],
+      "espera": "interruptor-no-neutro"
+    },
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar interruptor 10 4 INT1",
+        "colocar lampada 17 6 L1",
+        "colocar lampada 21 6 L2",
+        "fio DJ1.saida INT1.a",
+        "fio INT1.b L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "operar INT1",
+        "esperar 4"
+      ],
+      "espera": "lampada-fraca"
+    }
+  ]
+}

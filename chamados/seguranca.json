@@ -1,0 +1,33 @@
+{
+  "$schema": "../fases/fase.schema.json",
+  "id": "chamado-seguranca",
+  "titulo": "Troca de lâmpada",
+  "conceito": "seguranca",
+  "tipo": "defeito",
+  "pedido": "A lâmpada da garagem queimou. Troque com segurança: o que vem antes de encostar nela?",
+  "fonte": { "tipo": "rede", "tensao": 127 },
+  "bancada": [
+    { "id": "DJ1", "tipo": "disjuntor", "corrente": 10, "x": 2.75, "y": 3.6, "fixo": true },
+    {
+      "id": "L1",
+      "x": 13,
+      "y": 6,
+      "queimado": true,
+      "rotulo": "Garagem",
+      "tipo": "lampada",
+      "tensao": 127,
+      "potencia": 60
+    }
+  ],
+  "fios": [
+    { "id": "FASE", "de": "DJ1.saida", "para": "L1.a" },
+    { "id": "NEUTRO", "de": "L1.b", "para": "QUADRO.N" }
+  ],
+  "gaveta": [],
+  "objetivos": [
+    { "medir": "tensao", "em": "lampada", "min": 120, "max": 134 }
+  ],
+  "limiteComponentes": 1,
+  "alguemReliga": true,
+  "aoConcluir": "Desligar, bloquear e testar levou poucos segundos. É o que separa uma troca de lâmpada de um acidente."
+}

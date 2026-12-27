@@ -1,0 +1,12 @@
+{
+  "fase": "chamado-seguranca",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": ["desligar", "bloquear", "testar", "trocar L1", "desbloquear", "energizar", "esperar 4"]
+    }
+  ],
+  "erros": [
+    { "passos": ["trocar L1"], "espera": "choque" }
+  ]
+}

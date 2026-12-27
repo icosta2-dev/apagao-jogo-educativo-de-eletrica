@@ -1,0 +1,29 @@
+{
+  "$schema": "../fase.schema.json",
+  "id": "casa-3",
+  "bairro": "casa",
+  "ordem": 3,
+  "titulo": "Luz de emergência",
+  "conceito": "serie",
+  "pedido": "O corredor tem uma bateria de 12 V, mas só sobraram lâmpadas de 6 V. Acenda duas com o brilho certo.",
+  "aula": "Em série, as peças ficam uma depois da outra no mesmo caminho. A corrente é a mesma em todas, e a tensão da fonte se divide entre elas.",
+  "fonte": { "tipo": "bateria", "tensao": 12, "x": 4, "y": 10 },
+  "bancada": [
+    { "id": "CH1", "tipo": "seccionadora", "corrente": 3, "x": 5.5, "y": 4, "fixo": true }
+  ],
+  "gaveta": [
+    { "tipo": "lampada", "tensao": 6, "potencia": 3, "quantidade": 3 }
+  ],
+  "objetivos": [
+    { "medir": "tensao", "em": "lampada", "quantidade": 2, "min": 5.5, "max": 6.5 }
+  ],
+  "limiteComponentes": 2,
+  "explicacoes": {
+    "lampada-fraca": "A mesma corrente passa por todas as lâmpadas do caminho, e os 12 V da bateria se dividem entre elas. Cada uma foi feita para {nominal} V e ficou com {tensao} V."
+  },
+  "dicas": [
+    "Uma lâmpada sozinha recebe os 12 V inteiros. Ela foi feita para 6 V.",
+    "Se a corrente atravessar duas lâmpadas iguais, uma depois da outra, quanto sobra para cada uma?"
+  ],
+  "aoConcluir": "Os 12 V se dividiram: 6 V em cada lâmpada. A corrente é a mesma nas duas, porque só existe um caminho."
+}

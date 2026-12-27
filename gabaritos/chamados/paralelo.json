@@ -1,0 +1,30 @@
+{
+  "fase": "chamado-paralelo",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "colocar lampada 16 5 L2",
+        "fio L1.a L2.a",
+        "fio L1.b L2.b",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    }
+  ],
+  "erros": [
+    {
+      "passos": [
+        "colocar lampada 16 5 L2",
+        "tirar-fio L1.b QUADRO.N",
+        "fio L1.b L2.a",
+        "fio L2.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "lampada-fraca"
+    }
+  ]
+}

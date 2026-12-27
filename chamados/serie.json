@@ -1,0 +1,35 @@
+{
+  "$schema": "../fases/fase.schema.json",
+  "id": "chamado-serie",
+  "titulo": "Dividindo a tensão",
+  "conceito": "serie",
+  "pedido": "A bateria é de 12 V e as lâmpadas são de 4 V. Acenda com o brilho certo, sem queimar nenhuma.",
+  "fonte": { "tipo": "bateria", "tensao": 12, "x": 4, "y": 10 },
+  "bancada": [
+    { "id": "CH1", "tipo": "seccionadora", "corrente": 3, "x": 5.5, "y": 4, "fixo": true }
+  ],
+  "gaveta": [
+    { "tipo": "lampada", "tensao": 4, "potencia": 2, "quantidade": 4 }
+  ],
+  "objetivos": [
+    { "medir": "tensao", "em": "lampada", "quantidade": 3, "min": 3.7, "max": 4.3 }
+  ],
+  "limiteComponentes": 3,
+  "jaPreparado": true,
+  "explicacoes": {
+    "lampada-fraca": "A mesma corrente passa por todas, e os 12 V se dividem entre elas. Cada uma foi feita para {nominal} V e ficou com {tensao} V."
+  },
+  "variacoes": [
+    { "limiteComponentes": 3 },
+    {
+      "pedido": "A bateria é de 12 V e as lâmpadas são de 3 V. Acenda com o brilho certo, sem queimar nenhuma.",
+      "gaveta": [
+        { "tipo": "lampada", "tensao": 3, "potencia": 1.5, "quantidade": 5 }
+      ],
+      "objetivos": [
+        { "medir": "tensao", "em": "lampada", "quantidade": 4, "min": 2.75, "max": 3.25 }
+      ],
+      "limiteComponentes": 4
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "fase": "casa-2",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar resistencia:25.4 14 5 R1",
+        "fio DJ1.saida R1.a",
+        "fio R1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 1,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar resistencia:31.8 14 5 R1",
+        "fio DJ1.saida R1.a",
+        "fio R1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 2,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar resistencia:50.8 14 5 R1",
+        "fio DJ1.saida R1.a",
+        "fio R1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 3,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar resistencia:15.9 14 5 R1",
+        "fio DJ1.saida R1.a",
+        "fio R1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    }
+  ],
+  "erros": [
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar resistencia:8.5 14 5 R1",
+        "fio DJ1.saida R1.a",
+        "fio R1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "sobrecarga"
+    },
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar resistencia:50.8 14 5 R1",
+        "fio DJ1.saida R1.a",
+        "fio R1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "corrente-baixa"
+    },
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar resistencia:15.9 14 5 R1",
+        "fio DJ1.saida R1.a",
+        "fio R1.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "corrente-alta"
+    },
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "testar",
+        "colocar resistencia:25.4 14 5 R1",
+        "fio R1.b QUADRO.N",
+        "fio DJ1.saida R1.a"
+      ],
+      "espera": "choque-religaram"
+    }
+  ]
+}

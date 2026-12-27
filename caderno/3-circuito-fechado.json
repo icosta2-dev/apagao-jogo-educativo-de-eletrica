@@ -1,0 +1,14 @@
+{
+  "id": "circuito-fechado",
+  "ordem": 3,
+  "titulo": "Circuito fechado",
+  "abreCom": "casa-1",
+  "resumo": [
+    "A corrente só circula por um caminho completo: sai da fonte, passa pela carga e volta.",
+    "O interruptor abre e fecha o caminho. Ele fica na fase, para a lâmpada não continuar energizada quando está apagada."
+  ],
+  "formulas": ["caminho aberto: I = 0"],
+  "legenda": "I: corrente, em ampères (A).",
+  "simbolos": ["interruptor", "lampada"],
+  "naVidaReal": "Se a fase encontra o neutro sem carga no caminho, é curto-circuito: a corrente dispara e o disjuntor desarma."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "paralelo",
+  "ordem": 6,
+  "titulo": "Circuito em paralelo",
+  "abreCom": "casa-4",
+  "resumo": [
+    "Cada peça tem o seu próprio caminho entre a fase e o neutro. A tensão é igual em todas e as correntes se somam.",
+    "Se uma peça abre, as outras continuam. É assim que se ligam as lâmpadas e tomadas de uma casa."
+  ],
+  "formulas": ["V = V₁ = V₂", "I = I₁ + I₂", "1/R = 1/R₁ + 1/R₂"],
+  "legenda": "Quanto mais peças em paralelo, menor a resistência total e maior a corrente no fio de chegada.",
+  "simbolos": ["lampada"],
+  "naVidaReal": "A corrente somada precisa caber no fio e no disjuntor. A NBR 5410 pede circuitos separados para iluminação e tomadas."
+}

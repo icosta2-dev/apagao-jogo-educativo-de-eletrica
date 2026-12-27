@@ -1,0 +1,59 @@
+{
+  "$schema": "../fase.schema.json",
+  "id": "casa-1",
+  "bairro": "casa",
+  "ordem": 1,
+  "titulo": "Luz da sala",
+  "conceito": "circuito-fechado",
+  "pedido": "A sala está no escuro. Ligue a lâmpada com um interruptor que acenda e apague.",
+  "aula": "A corrente só circula por um caminho completo: sai da fonte, passa pela carga e volta. O interruptor abre e fecha esse caminho.",
+  "fonte": { "tipo": "rede", "tensao": 127 },
+  "bancada": [
+    { "id": "DJ1", "tipo": "disjuntor", "corrente": 10, "x": 2.75, "y": 3.6, "fixo": true }
+  ],
+  "gaveta": [
+    { "tipo": "interruptor", "quantidade": 1 },
+    { "tipo": "lampada", "tensao": 127, "potencia": 60, "quantidade": 2 }
+  ],
+  "objetivos": [
+    { "medir": "tensao", "em": "lampada", "min": 120, "max": 134 },
+    { "comportamento": "interruptor-apaga", "em": "lampada" }
+  ],
+  "seguranca": ["interruptor-na-fase"],
+  "limiteComponentes": 2,
+  "guia": [
+    {
+      "texto": "Apagão não é circuito desligado: a energia pode voltar a qualquer momento. Antes de tocar em um fio, desligue o disjuntor.",
+      "ate": "desligado",
+      "destaque": "desligar"
+    },
+    {
+      "texto": "Ponha o cadeado. Assim ninguém religa enquanto você trabalha.",
+      "ate": "bloqueado",
+      "destaque": "bloquear"
+    },
+    {
+      "texto": "Agora prove que não há tensão. Aperte Testar e meça a saída do disjuntor com o neutro (N) e depois com o terra (T). Os dois têm que dar 0 V.",
+      "ate": "testado",
+      "destaque": "testar"
+    },
+    {
+      "texto": "Pode trabalhar. Arraste o interruptor da gaveta para a bancada.",
+      "ate": "colocou:interruptor",
+      "destaque": "gaveta"
+    },
+    { "texto": "Agora arraste uma lâmpada.", "ate": "colocou:lampada", "destaque": "gaveta" },
+    {
+      "texto": "Feche o caminho: saída do disjuntor, interruptor, lâmpada e volta para o neutro. Arraste de um borne a outro, ou toque em um e depois no outro.",
+      "ate": "caminho"
+    },
+    {
+      "texto": "O caminho está completo. Tire o seu cadeado: só quem colocou pode tirar.",
+      "ate": "desbloqueado",
+      "destaque": "bloquear"
+    },
+    { "texto": "Aperte ENERGIZAR.", "ate": "energizado", "destaque": "energizar" },
+    { "texto": "Toque no interruptor para acender a luz.", "ate": "concluido" }
+  ],
+  "aoConcluir": "Com o interruptor fechado, a corrente sai do disjuntor, atravessa a lâmpada e volta pelo neutro. Com ele aberto, não há caminho e a corrente é zero."
+}

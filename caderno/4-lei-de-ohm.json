@@ -1,0 +1,14 @@
+{
+  "id": "lei-de-ohm",
+  "ordem": 4,
+  "titulo": "Lei de Ohm",
+  "abreCom": "casa-2",
+  "resumo": [
+    "Com a tensão fixa, quem define a corrente é a resistência. Resistência menor, corrente maior.",
+    "Conhecendo duas das três grandezas, você calcula a terceira."
+  ],
+  "formulas": ["V = R × I", "I = V ÷ R", "R = V ÷ I"],
+  "legenda": "V: tensão, em volts (V). R: resistência, em ohms (Ω). I: corrente, em ampères (A).",
+  "simbolos": ["resistencia"],
+  "naVidaReal": "A resistência muda com a temperatura. O filamento de uma lâmpada quente tem cerca de dez vezes a resistência do filamento frio."
+}

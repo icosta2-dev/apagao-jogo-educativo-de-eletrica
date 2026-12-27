@@ -1,0 +1,21 @@
+{
+  "$schema": "../fases/fase.schema.json",
+  "id": "chamado-circuito-fechado",
+  "titulo": "Lanterna que não acende",
+  "conceito": "circuito-fechado",
+  "pedido": "Esta lanterna de 12 V perdeu uma ligação. Complete o caminho com um único fio.",
+  "fonte": { "tipo": "bateria", "tensao": 12, "x": 4, "y": 10 },
+  "bancada": [
+    { "id": "CH1", "tipo": "seccionadora", "corrente": 3, "x": 5.5, "y": 4, "fixo": true },
+    { "id": "L1", "tipo": "lampada", "tensao": 12, "potencia": 6, "x": 15, "y": 6, "fixo": true }
+  ],
+  "fios": [
+    { "id": "IDA", "de": "CH1.saida", "para": "L1.a", "fixo": true }
+  ],
+  "gaveta": [],
+  "objetivos": [
+    { "medir": "tensao", "em": "lampada", "min": 11, "max": 13 }
+  ],
+  "limiteComponentes": 0,
+  "jaPreparado": true
+}

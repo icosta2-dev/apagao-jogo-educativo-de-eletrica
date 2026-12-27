@@ -1,0 +1,80 @@
+{
+  "fase": "casa-4",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "testar",
+        "operar DJ1",
+        "bloquear",
+        "testar",
+        "colocar lampada 11 8 L1",
+        "colocar lampada 15.5 8 L2",
+        "colocar lampada 20 8 L3",
+        "fio CX.2 L1.a",
+        "fio CX.3 L2.a",
+        "fio CX.4 L3.a",
+        "fio L1.b QUADRO.N",
+        "fio L2.b QUADRO.N",
+        "fio L3.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    }
+  ],
+  "erros": [
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "colocar lampada 11 8 L1",
+        "colocar lampada 15.5 8 L2",
+        "colocar lampada 20 8 L3",
+        "fio CX.2 L1.a"
+      ],
+      "espera": "choque"
+    },
+    {
+      "passos": [
+        "desligar",
+        "testar",
+        "operar DJ1",
+        "bloquear",
+        "testar",
+        "colocar lampada 11 8 L1",
+        "colocar lampada 15.5 8 L2",
+        "colocar lampada 20 8 L3",
+        "fio CX.2 L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b L3.a",
+        "fio L3.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "lampada-fraca"
+    },
+    {
+      "passos": [
+        "desligar",
+        "testar",
+        "operar DJ1",
+        "bloquear",
+        "testar",
+        "colocar lampada 11 8 L1",
+        "colocar lampada 15.5 8 L2",
+        "colocar lampada 20 8 L3",
+        "fio CX.2 L1.a",
+        "fio CX.3 L2.a",
+        "fio L1.b QUADRO.N",
+        "fio L2.b QUADRO.N",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "falta-carga"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "serie",
+  "ordem": 5,
+  "titulo": "Circuito em série",
+  "abreCom": "casa-3",
+  "resumo": [
+    "As peças ficam uma depois da outra, no mesmo caminho. A corrente é igual em todas e a tensão se divide.",
+    "Se uma peça abre, todas param."
+  ],
+  "formulas": ["I = I₁ = I₂", "V = V₁ + V₂", "R = R₁ + R₂"],
+  "legenda": "Peças iguais dividem a tensão em partes iguais.",
+  "simbolos": ["bateria", "fusivel"],
+  "naVidaReal": "Lâmpadas de potências diferentes em série não dividem a tensão por igual, e uma delas pode queimar."
+}

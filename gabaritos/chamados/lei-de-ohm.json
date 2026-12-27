@@ -1,0 +1,52 @@
+{
+  "fase": "chamado-lei-de-ohm",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "colocar resistencia:6 14 5 R1",
+        "fio CH1.saida R1.a",
+        "fio R1.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 1,
+      "passos": [
+        "colocar resistencia:12 14 5 R1",
+        "fio CH1.saida R1.a",
+        "fio R1.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 2,
+      "passos": [
+        "colocar resistencia:24 14 5 R1",
+        "fio CH1.saida R1.a",
+        "fio R1.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    }
+  ],
+  "erros": [
+    {
+      "variacao": 0,
+      "passos": [
+        "colocar resistencia:24 14 5 R1",
+        "fio CH1.saida R1.a",
+        "fio R1.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "corrente-baixa"
+    }
+  ]
+}

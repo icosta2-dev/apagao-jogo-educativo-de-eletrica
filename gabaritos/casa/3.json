@@ -1,0 +1,67 @@
+{
+  "fase": "casa-3",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar lampada 12 5 L1",
+        "colocar lampada 18 5 L2",
+        "fio CH1.saida L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    }
+  ],
+  "erros": [
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar lampada 12 5 L1",
+        "fio CH1.saida L1.a",
+        "fio L1.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "lampada-queimou"
+    },
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "colocar lampada 11 5 L1",
+        "colocar lampada 15 5 L2",
+        "colocar lampada 19 5 L3",
+        "fio CH1.saida L1.a",
+        "fio L1.b L2.a",
+        "fio L2.b L3.a",
+        "fio L3.b BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "lampada-fraca"
+    },
+    {
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "fio CH1.saida BATERIA.-",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ],
+      "espera": "fusivel-curto"
+    }
+  ]
+}

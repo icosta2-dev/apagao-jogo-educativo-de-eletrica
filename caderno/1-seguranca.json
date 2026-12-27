@@ -1,0 +1,14 @@
+{
+  "id": "seguranca",
+  "ordem": 1,
+  "titulo": "Desligar, bloquear, testar",
+  "abreCom": "casa-1",
+  "resumo": [
+    "Antes de tocar em qualquer fio: desligue o disjuntor, ponha o cadeado e meça para provar que não há tensão.",
+    "O teste é entre fase e neutro e entre fase e terra. Os dois têm que dar 0 V."
+  ],
+  "formulas": ["desligar → bloquear → testar"],
+  "legenda": "Acima de 50 V em corrente alternada, encostar já é perigoso.",
+  "simbolos": ["disjuntor", "terra"],
+  "naVidaReal": "A NR-10 pede mais: aterramento temporário, proteção das partes energizadas próximas e sinalização. O serviço é só para profissional autorizado."
+}

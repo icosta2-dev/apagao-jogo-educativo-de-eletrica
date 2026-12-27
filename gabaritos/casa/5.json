@@ -1,0 +1,44 @@
+{
+  "fase": "casa-5",
+  "solucoes": [
+    {
+      "variacao": 0,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "trocar NEUTRO-QUARTO",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 1,
+      "passos": ["desligar", "bloquear", "testar", "trocar INT1", "desbloquear", "energizar", "esperar 4"]
+    },
+    {
+      "variacao": 2,
+      "passos": [
+        "desligar",
+        "bloquear",
+        "testar",
+        "trocar FASE-QUARTO",
+        "desbloquear",
+        "energizar",
+        "esperar 4"
+      ]
+    },
+    {
+      "variacao": 3,
+      "passos": ["desligar", "bloquear", "testar", "trocar L3", "desbloquear", "energizar", "esperar 4"]
+    },
+    {
+      "variacao": 4,
+      "passos": ["desligar", "bloquear", "testar", "trocar L1", "desbloquear", "energizar", "esperar 4"]
+    }
+  ],
+  "erros": [
+    { "variacao": 0, "passos": ["trocar L1"], "espera": "choque" }
+  ]
+}
